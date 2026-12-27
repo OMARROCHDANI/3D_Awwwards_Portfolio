@@ -116,7 +116,7 @@ const ProjectPanel = () => {
             {"{ Whatsapp }"}
           </a>{" "}
           <a
-            href="mailto:tamkeenwebagency@gmail.com"
+            href="mailto:tamkeenwebstudio@gmail.com"
             className="text-white transition-colors duration-200 hover:text-gold"
           >
             {"{ E-mail }"}

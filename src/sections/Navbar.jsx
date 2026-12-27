@@ -125,10 +125,10 @@ const Navbar = () => {
           <div className="font-light">
             <p className="tracking-wider text-white/50">E-mail</p>
             <a
-              href="mailto:tamkeenwebagency@gmail.com"
+              href="mailto:tamkeenwebstudio@gmail.com"
               className="text-xl tracking-widest lowercase text-pretty hover:text-white transition-colors duration-300"
             >
-              tamkeenwebagency@gmail.com
+              tamkeenwebstudio@gmail.com
             </a>
           </div>
           <div className="font-light">

@@ -6,7 +6,7 @@ import { getAttribution, track } from "../lib/tracking";
 // FormSubmit.co sends each request to this inbox. After the first request,
 // FormSubmit emails an activation link; click it once and emails start arriving.
 const FORM_EMAIL_ENDPOINT =
-  "https://formsubmit.co/ajax/tamkeenwebagency@gmail.com";
+  "https://formsubmit.co/ajax/tamkeenwebstudio@gmail.com";
 
 const whatsappLink = (form) =>
   `https://wa.me/212785628859?text=${encodeURIComponent(
