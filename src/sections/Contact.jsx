@@ -53,10 +53,10 @@ Neither are great websites.`;
               <h2>E-mail</h2>
               <div className="w-full h-px my-2 bg-white/30" />
               <a
-                href="mailto:tamkeenwebagency@gmail.com"
+                href="mailto:tamkeenwebstudio@gmail.com"
                 className="text-xl tracking-normal lowercase sm:tracking-wider md:text-2xl lg:text-3xl hover:text-white/80 transition-colors duration-200"
               >
-                tamkeenwebagency@gmail.com
+                tamkeenwebstudio@gmail.com
               </a>
             </div>
             <div className="social-link">
