@@ -37,6 +37,9 @@ the rest around your business.`;
         textColor={"text-white"}
         withScrollTrigger={true}
       />
+      <p className="px-10 pb-8 text-sm tracking-[0.2rem] md:tracking-[0.3rem] uppercase text-gold">
+        Launch offer · First 10 clients
+      </p>
       <div
         ref={cardsRef}
         className="grid gap-6 px-10 font-light lg:grid-cols-3"

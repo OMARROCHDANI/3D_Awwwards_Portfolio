@@ -170,8 +170,8 @@ export const packages = [
     name: "Landing Page",
     description:
       "One focused page that turns visitors from your ads or Google into calls and messages.",
-    price: "X,XXX",
-    timeline: "7–10 days",
+    price: "1,500",
+    timeline: "5–7 days",
     project: "Landing page",
     items: [
       "One high-converting page",
@@ -183,8 +183,8 @@ export const packages = [
     name: "Business Website",
     description:
       "A complete website that presents your business with authority and brings clients every month.",
-    price: "X,XXX",
-    timeline: "14–21 days",
+    price: "3,500",
+    timeline: "10–14 days",
     project: "Business website",
     featured: true,
     items: ["Up to 6 pages", "Custom design and motion", "SEO foundations"],
@@ -193,8 +193,8 @@ export const packages = [
     name: "Premium 3D",
     description:
       "An award-level experience with 3D and motion that sets your brand apart from everyone else.",
-    price: "XX,XXX",
-    timeline: "4–6 weeks",
+    price: "7,900",
+    timeline: "3–4 weeks",
     project: "Premium 3D",
     items: ["3D and WebGL", "Advanced GSAP animation", "Brand direction"],
   },
@@ -209,9 +209,9 @@ export const projectOptions = [
   "Not sure yet",
 ];
 export const budgetOptions = [
-  "Under 5k MAD",
-  "5k – 15k MAD",
-  "15k MAD +",
+  "Under 2k MAD",
+  "2k – 5k MAD",
+  "5k MAD +",
   "Not sure yet",
 ];
 
