@@ -3,10 +3,10 @@ import { useEffect, useState } from "react";
 import { projectOptions, budgetOptions } from "../constants";
 import { getAttribution, track } from "../lib/tracking";
 
-// FormSubmit.co sends each request to this inbox. After the first request,
-// FormSubmit emails an activation link; click it once and emails start arriving.
-const FORM_EMAIL_ENDPOINT =
-  "https://formsubmit.co/ajax/tamkeenwebstudio@gmail.com";
+// Google Apps Script web app on the "Tamkeen Leads" sheet
+// (tamkeenwebstudio@gmail.com): saves each request as a row and emails it.
+const SHEET_ENDPOINT =
+  "https://script.google.com/macros/s/AKfycbzESqXm-tA0nCQCqdUeVnqYZxSrLh4kkpuV7yWMBBy9HdKjS6pmjeBoAUDkJqFtapVFNA/exec";
 
 const whatsappLink = (form) =>
   `https://wa.me/212785628859?text=${encodeURIComponent(
@@ -66,24 +66,13 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
     const data = { ...form, ...getAttribution() };
     try {
       // Sent two ways at once; it counts as sent if either one works.
-      // 1. FormSubmit emails the request to the inbox (free).
-      const email = fetch(FORM_EMAIL_ENDPOINT, {
+      // 1. Google Sheet: adds a row and emails the inbox.
+      const sheet = fetch(SHEET_ENDPOINT, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `New project request: ${form.name.trim()}`,
-          _template: "table",
-          _captcha: "false",
-          _honey: honeypot,
-          ...data,
-        }),
+        body: new URLSearchParams({ "bot-field": honeypot, ...data }),
       }).then(async (res) => {
         const json = await res.json().catch(() => ({}));
-        if (!res.ok || String(json.success) !== "true")
-          throw new Error("Email failed");
+        if (!res.ok || json.ok !== true) throw new Error("Sheet failed");
       });
       // 2. Netlify Forms keeps a copy in the dashboard (hidden form in index.html).
       const netlify = fetch("/", {
@@ -97,7 +86,7 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
       }).then((res) => {
         if (!res.ok) throw new Error(`Netlify returned ${res.status}`);
       });
-      await Promise.any([email, netlify]);
+      await Promise.any([sheet, netlify]);
       track("lead", { project: form.project, budget: form.budget, location });
       setStatus("sent");
     } catch {
