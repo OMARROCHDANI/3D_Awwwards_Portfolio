@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react/dist/iconify.js";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 import { projects } from "../constants";
+import { SectionCta, StartProjectLink } from "../components/CtaLink";
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -177,6 +178,9 @@ real impact.`;
           )}
         </div>
       </div>
+      <SectionCta lead="Want a website like these?" className="pt-16 pb-10">
+        <StartProjectLink />
+      </SectionCta>
     </section>
   );
 };

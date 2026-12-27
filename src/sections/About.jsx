@@ -3,6 +3,7 @@ import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 import { AnimatedTextLines } from "../components/AnimatedTextLines";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { SectionCta, WhatsappLink } from "../components/CtaLink";
 
 const About = () => {
   const text = `Passionate about meaningful digital experiences
@@ -58,6 +59,11 @@ Our approach is simple:
         />
         <AnimatedTextLines text={aboutText} className={"w-full"} />
       </div>
+      <SectionCta tone="light" className="pb-16">
+        <WhatsappLink tone="light" location="about">
+          Talk to us on WhatsApp
+        </WhatsappLink>
+      </SectionCta>
     </section>
   );
 };

@@ -7,15 +7,15 @@ export const servicesData = [
     items: [
       {
         title: "Qualification",
-        description: "(REST/GraphQL APIs, Microservices, Auth Systems)",
+        description: "(Goals, audience and budget)",
       },
       {
         title: "Discovery",
-        description: "(React, Vue, TypeScript, Interactive UI/UX)",
+        description: "(Your business, offer and competitors)",
       },
       {
         title: "Research",
-        description: "(SQL/NoSQL Optimization, Scalable Structures)",
+        description: "(What works in your market)",
       },
     ],
   },
@@ -26,15 +26,15 @@ export const servicesData = [
     items: [
       {
         title: "Brand Direction",
-        description: "(GitHub Actions, Docker, Kubernetes)",
+        description: "(Colors, fonts and style)",
       },
       {
         title: "3D",
-        description: "(Linux, Nginx, Load Balancing)",
+        description: "(Interactive 3D scenes)",
       },
       {
         title: "Motion Design",
-        description: "(Caching, Compression, Lighthouse 90+ Scores)",
+        description: "(Smooth, meaningful animation)",
       },
     ],
   },
@@ -45,15 +45,15 @@ export const servicesData = [
     items: [
       {
         title: "Frontend",
-        description: "(Refactoring, Tech Debt Cleanup)",
+        description: "(Responsive, mobile-first build)",
       },
       {
         title: "Backend",
-        description: "(Vulnerability Assessments)",
+        description: "(Forms, emails and integrations)",
       },
       {
         title: "Performance",
-        description: "(SSR, Metadata, Structured Data)",
+        description: "(Fast loading on every phone)",
       },
     ],
   },
@@ -64,15 +64,15 @@ export const servicesData = [
     items: [
       {
         title: "Optimization",
-        description: "(Single codebase for iOS/Android/Web)",
+        description: "(SEO and speed checks)",
       },
       {
         title: "CMS Training",
-        description: "(Offline mode, Push Notifications)",
+        description: "(How to update your content)",
       },
       {
         title: "Launch",
-        description: "(Checkout flows, Payment Gateways, Inventory APIs)",
+        description: "(Domain, hosting and go-live)",
       },
     ],
   },
@@ -238,4 +238,76 @@ export const socials = [
   },
   // { name: "LinkedIn", href: "https://www.linkedin.com/in/ali-sanati/" },
   // { name: "GitHub", href: "https://github.com/Ali-Sanati" },
+];
+
+// Process section: 4 steps from first message to launch
+export const processSteps = [
+  {
+    title: "Free call",
+    time: "Day 1",
+    description:
+      "We talk on WhatsApp or by phone about your business, your goals and your budget. No commitment.",
+  },
+  {
+    title: "Proposal",
+    time: "Within 24h",
+    description:
+      "You get a clear proposal with pages, price and timeline. We start after a 50% deposit.",
+  },
+  {
+    title: "Design & build",
+    time: "5–21 days",
+    description:
+      "We design and build your website, share progress with you and refine it with your feedback.",
+  },
+  {
+    title: "Launch",
+    time: "Launch day",
+    description:
+      "We put your website online with your domain, connect your form and WhatsApp, and support you after launch.",
+  },
+];
+
+// FAQ section
+export const faqs = [
+  {
+    question: "How much does a website cost?",
+    answer:
+      "Packages start at 1,500 MAD for a landing page, 3,500 MAD for a business website and 7,900 MAD for Premium 3D. After a short call you get a fixed price before we start.",
+  },
+  {
+    question: "How long does it take?",
+    answer:
+      "5–7 days for a landing page, 10–14 days for a business website and 3–4 weeks for Premium 3D, once we have your texts and photos.",
+  },
+  {
+    question: "How do I pay?",
+    answer:
+      "50% to start and 50% when the website is ready, before it goes online. By bank transfer or cash.",
+  },
+  {
+    question: "Are the domain and hosting included?",
+    answer:
+      "Yes, for the first year. After that you only renew the domain, around 150–300 MAD per year depending on the name.",
+  },
+  {
+    question: "What do I need to provide?",
+    answer:
+      "Your logo, texts and photos. No texts yet? We help you write them, and in Premium 3D we write them for you.",
+  },
+  {
+    question: "What is not included?",
+    answer:
+      "Online payment and e-commerce, logo creation and professional photos. We can quote them separately. Extra pages are 300 MAD each.",
+  },
+  {
+    question: "Can I change things after launch?",
+    answer:
+      "Yes. Small changes are free during your support period (30 days for Business, 60 days for Premium 3D). After that, we quote each change.",
+  },
+  {
+    question: "Will my website work on phones?",
+    answer:
+      "Yes. Every website is designed mobile-first and tested on phones, tablets and computers.",
+  },
 ];

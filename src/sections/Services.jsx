@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 import { servicesData } from "../constants";
+import { StartProjectLink } from "../components/CtaLink";
 import { useMediaQuery } from "react-responsive";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -49,8 +50,13 @@ Insha'Allah`;
           }
         >
           <div className="flex items-center justify-between gap-4 font-light">
-            <div className="flex flex-col gap-6">
-              <h2 className="text-4xl lg:text-5xl">{service.title}</h2>
+            <div className="flex flex-col w-full gap-6">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <h2 className="text-4xl lg:text-5xl">{service.title}</h2>
+                <StartProjectLink tone="light" strong={false}>
+                  Get a quote
+                </StartProjectLink>
+              </div>
               <p className="text-xl leading-relaxed tracking-widest lg:text-2xl text-white/60 text-pretty">
                 {service.description}
               </p>

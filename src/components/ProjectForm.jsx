@@ -1,19 +1,10 @@
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { useEffect, useState } from "react";
 import { projectOptions, budgetOptions } from "../constants";
-import { getAttribution, track } from "../lib/tracking";
+import { track } from "../lib/tracking";
+import { sendLead, leadWhatsappUrl } from "../lib/leads";
 
-// Google Apps Script web app on the "Tamkeen Leads" sheet
-// (tamkeenwebstudio@gmail.com): saves each request as a row and emails it.
-const SHEET_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbzESqXm-tA0nCQCqdUeVnqYZxSrLh4kkpuV7yWMBBy9HdKjS6pmjeBoAUDkJqFtapVFNA/exec";
-
-const whatsappLink = (form) =>
-  `https://wa.me/212785628859?text=${encodeURIComponent(
-    `Hi Tamkeen, I'm ${form.name}. Project: ${form.project || "-"}. Budget: ${form.budget || "-"}.`,
-  )}`;
-
-const Choice = ({ options, value, onChange }) => (
+export const Choice = ({ options, value, onChange }) => (
   <div className="flex flex-wrap gap-x-4 gap-y-2">
     {options.map((option) => (
       <button
@@ -62,31 +53,8 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
       return setError("Please write a WhatsApp number we can reach.");
     setError("");
     setStatus("sending");
-    const honeypot = e.target.elements["bot-field"].value;
-    const data = { ...form, ...getAttribution() };
     try {
-      // Sent two ways at once; it counts as sent if either one works.
-      // 1. Google Sheet: adds a row and emails the inbox.
-      const sheet = fetch(SHEET_ENDPOINT, {
-        method: "POST",
-        body: new URLSearchParams({ "bot-field": honeypot, ...data }),
-      }).then(async (res) => {
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || json.ok !== true) throw new Error("Sheet failed");
-      });
-      // 2. Netlify Forms keeps a copy in the dashboard (hidden form in index.html).
-      const netlify = fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          "form-name": "project",
-          "bot-field": honeypot,
-          ...data,
-        }).toString(),
-      }).then((res) => {
-        if (!res.ok) throw new Error(`Netlify returned ${res.status}`);
-      });
-      await Promise.any([sheet, netlify]);
+      await sendLead(form, e.target.elements["bot-field"].value);
       track("lead", { project: form.project, budget: form.budget, location });
       setStatus("sent");
     } catch {
@@ -178,7 +146,7 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
           <p className="text-base normal-case md:text-xl text-white/60">
             We couldn't send the form.{" "}
             <a
-              href={whatsappLink(form)}
+              href={leadWhatsappUrl(form)}
               target="_blank"
               rel="noopener"
               onClick={() =>

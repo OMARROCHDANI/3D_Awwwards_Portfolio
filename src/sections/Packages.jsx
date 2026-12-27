@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { openProjectPanel } from "../lib/projectPanel";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 import { packages } from "../constants";
+import { SectionCta, WhatsappLink } from "../components/CtaLink";
 
 const Packages = () => {
   const text = `Clear packages, clear timelines.
@@ -29,7 +30,7 @@ the rest around your business.`;
   const choose = (project) => openProjectPanel(project);
 
   return (
-    <section id="packages" className="pb-20 bg-black">
+    <section id="packages" className="pb-20 bg-black rounded-4xl">
       <AnimatedHeaderSection
         subTitle={"Choose your starting point"}
         title={"Packages"}
@@ -125,6 +126,15 @@ the rest around your business.`;
           );
         })}
       </div>
+      <SectionCta lead="Not sure which one?" tone="light" className="pt-16">
+        <WhatsappLink
+          tone="light"
+          location="packages"
+          message="Hi Tamkeen, which package is right for my business?"
+        >
+          Ask us on WhatsApp
+        </WhatsappLink>
+      </SectionCta>
     </section>
   );
 };
