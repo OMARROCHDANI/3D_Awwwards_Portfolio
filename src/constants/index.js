@@ -174,9 +174,11 @@ export const packages = [
     timeline: "5–7 days",
     project: "Landing page",
     items: [
-      "One high-converting page",
-      "Mobile-first and fast",
-      "WhatsApp and contact form",
+      "One page, up to 6 sections",
+      "WhatsApp button and form",
+      "Google Maps and social links",
+      "Domain and hosting for 1 year",
+      "1 round of changes",
     ],
   },
   {
@@ -187,7 +189,14 @@ export const packages = [
     timeline: "10–14 days",
     project: "Business website",
     featured: true,
-    items: ["Up to 6 pages", "Custom design and motion", "SEO foundations"],
+    items: [
+      "Up to 5 pages",
+      "Custom design and motion",
+      "2 languages",
+      "Google SEO and Maps listing",
+      "Domain, hosting and pro email",
+      "2 rounds of changes, 30 days support",
+    ],
   },
   {
     name: "Premium 3D",
@@ -196,7 +205,13 @@ export const packages = [
     price: "7,900",
     timeline: "3–4 weeks",
     project: "Premium 3D",
-    items: ["3D and WebGL", "Advanced GSAP animation", "Brand direction"],
+    items: [
+      "Everything in Business, up to 8 pages",
+      "3D and advanced animation",
+      "Brand direction",
+      "We write your texts",
+      "3 rounds of changes, 60 days support",
+    ],
   },
 ];
 
