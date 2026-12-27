@@ -2,7 +2,7 @@ import { useRef } from "react";
 import Marquee from "../components/Marquee";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { Link } from "react-scroll";
+import { openProjectPanel } from "../lib/projectPanel";
 
 const ContactSummary = () => {
   const containerRef = useRef(null);
@@ -40,10 +40,9 @@ const ContactSummary = () => {
       className="flex flex-col items-center justify-between min-h-screen gap-12 mt-16"
     >
       <Marquee items={items} />
-      <Link
-        to="contact"
-        smooth
-        duration={1500}
+      <button
+        type="button"
+        onClick={() => openProjectPanel()}
         className="overflow-hidden font-light text-center cursor-pointer contact-text-responsive group"
       >
         <p>
@@ -56,11 +55,10 @@ const ContactSummary = () => {
           </span>{" "}
           “
         </p>
-      </Link>
-      <Link
-        to="contact"
-        smooth
-        duration={1500}
+      </button>
+      <button
+        type="button"
+        onClick={() => openProjectPanel()}
         className="w-full cursor-pointer"
       >
         <Marquee
@@ -70,7 +68,7 @@ const ContactSummary = () => {
           iconClassName="stroke-gold stroke-2 text-primary"
           icon="material-symbols-light:square"
         />
-      </Link>
+      </button>
     </section>
   );
 };

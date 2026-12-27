@@ -92,7 +92,6 @@ export const projects = [
       { id: 3, name: "GSAP" },
       { id: 4, name: "Tailwind CSS" },
       { id: 5, name: "Drei" },
-
     ],
   },
   {
@@ -121,7 +120,6 @@ export const projects = [
       { id: 1, name: "Vanilla JS" },
       { id: 2, name: "CSS" },
       { id: 3, name: "GSAP" },
-
     ],
   },
   {
@@ -132,10 +130,7 @@ export const projects = [
     href: "https://www.instagram.com/p/DXr4saTDNd-/",
     image: "/assets/projects/Aston_Martin.webp",
     bgImage: "/assets/backgrounds/poster.webp",
-    frameworks: [
-      { id: 1, name: "Figma" },
-
-    ],
+    frameworks: [{ id: 1, name: "Figma" }],
   },
   // {
   //   id: 5,
@@ -168,10 +163,48 @@ export const projects = [
   //   ],
   // },
 ];
+// Packages section. `project` must match one of projectOptions below:
+// "Choose" pre-selects it in the contact form.
+export const packages = [
+  {
+    name: "Landing Page",
+    description:
+      "One focused page that turns visitors from your ads or Google into calls and messages.",
+    price: "X,XXX",
+    timeline: "7–10 days",
+    project: "Landing page",
+    items: [
+      "One high-converting page",
+      "Mobile-first and fast",
+      "WhatsApp and contact form",
+    ],
+  },
+  {
+    name: "Business Website",
+    description:
+      "A complete website that presents your business with authority and brings clients every month.",
+    price: "X,XXX",
+    timeline: "14–21 days",
+    project: "Business website",
+    featured: true,
+    items: ["Up to 6 pages", "Custom design and motion", "SEO foundations"],
+  },
+  {
+    name: "Premium 3D",
+    description:
+      "An award-level experience with 3D and motion that sets your brand apart from everyone else.",
+    price: "XX,XXX",
+    timeline: "4–6 weeks",
+    project: "Premium 3D",
+    items: ["3D and WebGL", "Advanced GSAP animation", "Brand direction"],
+  },
+];
+
 // Choices in the contact form
 export const projectOptions = [
   "Landing page",
   "Business website",
+  "Premium 3D",
   "Redesign",
   "Not sure yet",
 ];
