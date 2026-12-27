@@ -124,9 +124,12 @@ const Navbar = () => {
         >
           <div className="font-light">
             <p className="tracking-wider text-white/50">E-mail</p>
-            <p className="text-xl tracking-widest lowercase text-pretty">
+            <a
+              href="mailto:tamkeenwebagency@gmail.com"
+              className="text-xl tracking-widest lowercase text-pretty hover:text-white transition-colors duration-300"
+            >
               tamkeenwebagency@gmail.com
-            </p>
+            </a>
           </div>
           <div className="font-light">
             <p className="tracking-wider text-white/50">Social Media</p>

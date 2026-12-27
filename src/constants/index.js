@@ -84,15 +84,14 @@ export const projects = [
     description:
       "My portfolio website, built with a 3D planet and innovative scroll-triggered animations. It has been recognized with a Mobile Excellence Award on Awwwards for its creative use of WebGL and GSAP scroll animations.",
     href: "https://tamkeenweb.netlify.app/",
-    image: "/assets/projects/3d_Awwards.png",
-    bgImage: "/assets/backgrounds/blanket.jpg",
+    image: "/assets/projects/3d_Awwards.webp",
+    bgImage: "/assets/backgrounds/blanket.webp",
     frameworks: [
       { id: 1, name: "React" },
       { id: 2, name: "Three.js" },
       { id: 3, name: "GSAP" },
       { id: 4, name: "Tailwind CSS" },
       { id: 5, name: "Drei" },
-
     ],
   },
   {
@@ -101,8 +100,8 @@ export const projects = [
     description:
       "Immersive digital portfolio with a 3D interactive planet, seamless scroll-triggered animations, and a high-end aesthetic.",
     href: "https://bihfih-electromenager.com/",
-    image: "/assets/projects/Appliance_repair.png",
-    bgImage: "/assets/backgrounds/curtains.jpg",
+    image: "/assets/projects/Appliance_repair.webp",
+    bgImage: "/assets/backgrounds/curtains.webp",
     frameworks: [
       { id: 1, name: "React" },
       { id: 2, name: "GSAP" },
@@ -115,13 +114,12 @@ export const projects = [
     description:
       "A cinematic landing experience with premium animation sequencing and high visual impact.",
     href: "https://tamkeennoir.netlify.app/",
-    image: "/assets/projects/Watch_concept.jpg",
-    bgImage: "/assets/backgrounds/map.jpg",
+    image: "/assets/projects/Watch_concept.webp",
+    bgImage: "/assets/backgrounds/map.webp",
     frameworks: [
       { id: 1, name: "Vanilla JS" },
       { id: 2, name: "CSS" },
       { id: 3, name: "GSAP" },
-
     ],
   },
   {
@@ -130,12 +128,9 @@ export const projects = [
     description:
       "A Figma prototype of an automotive hero section, featuring a custom design system and an interactive color-switcher between three finishes. Used Smart Animate to prototype smooth transitions between the car image, background gradient, and accent colors",
     href: "https://www.instagram.com/p/DXr4saTDNd-/",
-    image: "/assets/projects/Aston_Martin.jpg",
-    bgImage: "/assets/backgrounds/poster.jpg",
-    frameworks: [
-      { id: 1, name: "Figma" },
-
-    ],
+    image: "/assets/projects/Aston_Martin.webp",
+    bgImage: "/assets/backgrounds/poster.webp",
+    frameworks: [{ id: 1, name: "Figma" }],
   },
   // {
   //   id: 5,
@@ -159,7 +154,7 @@ export const projects = [
   //     "A gaming platform featuring discounted titles, top sellers, and genre-based browsing.",
   //   href: "",
   //   image: "/assets/projects/game-store.jpg",
-  //   bgImage: "/assets/backgrounds/curtains.jpg",
+  //   bgImage: "/assets/backgrounds/curtains.webp",
   //   frameworks: [
   //     { id: 1, name: "Svelte" },
   //     { id: 2, name: "Node.js" },
@@ -168,6 +163,58 @@ export const projects = [
   //   ],
   // },
 ];
+// Packages section. `project` must match one of projectOptions below:
+// "Choose" pre-selects it in the contact form.
+export const packages = [
+  {
+    name: "Landing Page",
+    description:
+      "One focused page that turns visitors from your ads or Google into calls and messages.",
+    price: "X,XXX",
+    timeline: "7–10 days",
+    project: "Landing page",
+    items: [
+      "One high-converting page",
+      "Mobile-first and fast",
+      "WhatsApp and contact form",
+    ],
+  },
+  {
+    name: "Business Website",
+    description:
+      "A complete website that presents your business with authority and brings clients every month.",
+    price: "X,XXX",
+    timeline: "14–21 days",
+    project: "Business website",
+    featured: true,
+    items: ["Up to 6 pages", "Custom design and motion", "SEO foundations"],
+  },
+  {
+    name: "Premium 3D",
+    description:
+      "An award-level experience with 3D and motion that sets your brand apart from everyone else.",
+    price: "XX,XXX",
+    timeline: "4–6 weeks",
+    project: "Premium 3D",
+    items: ["3D and WebGL", "Advanced GSAP animation", "Brand direction"],
+  },
+];
+
+// Choices in the contact form
+export const projectOptions = [
+  "Landing page",
+  "Business website",
+  "Premium 3D",
+  "Redesign",
+  "Not sure yet",
+];
+export const budgetOptions = [
+  "Under 5k MAD",
+  "5k – 15k MAD",
+  "15k MAD +",
+  "Not sure yet",
+];
+
 export const socials = [
   { name: "Instagram", href: "https://www.instagram.com/tamkeenagency/" },
   {

@@ -1,7 +1,9 @@
 import { useGSAP } from "@gsap/react";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 import Marquee from "../components/Marquee";
+import ProjectForm from "../components/ProjectForm";
 import { socials } from "../constants";
+import { track } from "../lib/tracking";
 import gsap from "gsap";
 
 const Contact = () => {
@@ -40,21 +42,32 @@ Neither are great websites.`;
           textColor={"text-white"}
           withScrollTrigger={true}
         />
-        <div className="flex px-10 font-light text-white uppercase lg:text-[32px] text-[26px] leading-none mb-10">
+        <div className="grid gap-16 px-10 font-light text-white uppercase lg:grid-cols-2 lg:gap-24 lg:text-[32px] text-[26px] leading-none mb-10">
+          <ProjectForm
+            idPrefix="contact"
+            fieldClassName="social-link"
+            location="contact"
+          />
           <div className="flex flex-col w-full gap-10">
             <div className="social-link">
               <h2>E-mail</h2>
               <div className="w-full h-px my-2 bg-white/30" />
-              <p className="text-xl tracking-wider lowercase md:text-2xl lg:text-3xl">
+              <a
+                href="mailto:tamkeenwebagency@gmail.com"
+                className="text-xl tracking-normal lowercase sm:tracking-wider md:text-2xl lg:text-3xl hover:text-white/80 transition-colors duration-200"
+              >
                 tamkeenwebagency@gmail.com
-              </p>
+              </a>
             </div>
             <div className="social-link">
               <h2>Phone</h2>
               <div className="w-full h-px my-2 bg-white/30" />
-              <p className="text-xl lowercase md:text-2xl lg:text-3xl">
+              <a
+                href="tel:+212785628859"
+                className="text-xl lowercase md:text-2xl lg:text-3xl hover:text-white/80 transition-colors duration-200"
+              >
                 +212 7 85 62 88 59
-              </p>
+              </a>
             </div>
             <div className="social-link">
               <h2>Social Media</h2>
@@ -64,6 +77,12 @@ Neither are great websites.`;
                   <a
                     key={index}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener"
+                    onClick={() =>
+                      social.name === "Whatsapp" &&
+                      track("whatsapp_click", { location: "contact" })
+                    }
                     className="text-xs leading-loose tracking-wides uppercase md:text-sm hover:text-white/80 transition-colors duration-200"
                   >
                     {"{ "}
