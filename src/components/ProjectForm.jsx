@@ -3,6 +3,11 @@ import { useEffect, useState } from "react";
 import { projectOptions, budgetOptions } from "../constants";
 import { getAttribution, track } from "../lib/tracking";
 
+// FormSubmit.co sends each request to this inbox. After the first request,
+// FormSubmit emails an activation link; click it once and emails start arriving.
+const FORM_EMAIL_ENDPOINT =
+  "https://formsubmit.co/ajax/tamkeenwebagency@gmail.com";
+
 const whatsappLink = (form) =>
   `https://wa.me/212785628859?text=${encodeURIComponent(
     `Hi Tamkeen, I'm ${form.name}. Project: ${form.project || "-"}. Budget: ${form.budget || "-"}.`,
@@ -57,19 +62,42 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
       return setError("Please write a WhatsApp number we can reach.");
     setError("");
     setStatus("sending");
+    const honeypot = e.target.elements["bot-field"].value;
+    const data = { ...form, ...getAttribution() };
     try {
-      // Netlify Forms: the matching hidden form is in index.html
-      const res = await fetch("/", {
+      // Sent two ways at once; it counts as sent if either one works.
+      // 1. FormSubmit emails the request to the inbox (free).
+      const email = fetch(FORM_EMAIL_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: `New project request: ${form.name.trim()}`,
+          _template: "table",
+          _captcha: "false",
+          _honey: honeypot,
+          ...data,
+        }),
+      }).then(async (res) => {
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || String(json.success) !== "true")
+          throw new Error("Email failed");
+      });
+      // 2. Netlify Forms keeps a copy in the dashboard (hidden form in index.html).
+      const netlify = fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({
           "form-name": "project",
-          "bot-field": e.target.elements["bot-field"].value,
-          ...form,
-          ...getAttribution(),
+          "bot-field": honeypot,
+          ...data,
         }).toString(),
+      }).then((res) => {
+        if (!res.ok) throw new Error(`Netlify returned ${res.status}`);
       });
-      if (!res.ok) throw new Error(`Form returned ${res.status}`);
+      await Promise.any([email, netlify]);
       track("lead", { project: form.project, budget: form.budget, location });
       setStatus("sent");
     } catch {
