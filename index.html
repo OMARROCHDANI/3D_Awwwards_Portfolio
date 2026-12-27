@@ -4,9 +4,52 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>awwwards-portfolio</title>
+    <meta name="theme-color" content="#e5e5e0" />
+    <title>Tamkeen | Websites that bring you clients</title>
+    <meta
+      name="description"
+      content="Tamkeen is a web design studio in Morocco. We design and build premium, fast websites for ambitious businesses, launched in 14 days. Get your free proposal."
+    />
+    <link rel="canonical" href="https://tamkeenweb.netlify.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tamkeen" />
+    <meta property="og:url" content="https://tamkeenweb.netlify.app/" />
+    <meta property="og:title" content="Tamkeen | Websites that bring you clients" />
+    <meta
+      property="og:description"
+      content="Premium, fast websites for ambitious businesses. Designed, built and launched in 14 days."
+    />
+    <meta property="og:image" content="https://tamkeenweb.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/fonts/amiamie/otf/Amiamie-Light.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="/images/planet.webp" as="image" fetchpriority="high" />
   </head>
   <body>
+    <!-- Netlify reads this hidden form at deploy time so it can accept
+         the submissions sent by src/components/LeadForm.jsx. Keep the field
+         names in sync with the payload there. -->
+    <form name="project" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="need" />
+      <input name="business" />
+      <input name="budget" />
+      <input name="package" />
+      <input name="name" />
+      <input name="whatsapp" />
+      <input name="location" />
+      <input name="utm_source" />
+      <input name="utm_medium" />
+      <input name="utm_campaign" />
+      <input name="utm_content" />
+      <input name="utm_term" />
+      <input name="fbclid" />
+      <input name="gclid" />
+      <input name="landing_page" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

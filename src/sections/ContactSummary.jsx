@@ -2,9 +2,12 @@ import { useRef } from "react";
 import Marquee from "../components/Marquee";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import CtaButton from "../components/CtaButton";
+import { useLeadForm } from "../context/leadForm";
 
 const ContactSummary = () => {
   const containerRef = useRef(null);
+  const { openForm } = useLeadForm();
   const items = [
     "Innovation",
     "Precision",
@@ -40,7 +43,6 @@ const ContactSummary = () => {
     >
       <Marquee items={items} />
       <div className="overflow-hidden font-light text-center contact-text-responsive">
-
         <p>
           “ Let’s build a <br />
           <span className="font-normal">memorable</span> &{" "}
@@ -48,6 +50,9 @@ const ContactSummary = () => {
           website <span className="text-gold">together</span> “
         </p>
       </div>
+      <CtaButton onClick={() => openForm("contact-summary")}>
+        Start your project
+      </CtaButton>
       <Marquee
         items={items2}
         reverse={true}

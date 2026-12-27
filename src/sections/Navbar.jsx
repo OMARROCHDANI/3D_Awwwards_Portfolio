@@ -3,6 +3,7 @@ import { socials } from "../constants";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Link } from "react-scroll";
+import { useLeadForm } from "../context/leadForm";
 
 const Navbar = () => {
   const navRef = useRef(null);
@@ -14,6 +15,7 @@ const Navbar = () => {
   const iconTl = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
   const [showBurger, setShowBurger] = useState(true);
+  const { openForm } = useLeadForm();
   useGSAP(() => {
     gsap.set(navRef.current, { xPercent: 100 });
     gsap.set([linksRef.current, contactRef.current], {
@@ -102,7 +104,7 @@ const Navbar = () => {
         className="fixed z-50 flex flex-col justify-between w-full h-full px-10 uppercase bg-black text-white/80 py-28 gap-y-10 md:w-1/2 md:left-1/2 overflow-y-auto"
       >
         <div className="flex flex-col text-5xl gap-y-2 md:text-6xl lg:text-8xl">
-          {["home", "services", "about", "work", "contact"].map(
+          {["home", "work", "services", "process", "faq", "contact"].map(
             (section, index) => (
               <div key={index} ref={(el) => (linksRef.current[index] = el)}>
                 <Link
@@ -111,6 +113,7 @@ const Navbar = () => {
                   smooth
                   offset={0}
                   duration={2000}
+                  onClick={toggleMenu}
                 >
                   {section}
                 </Link>
@@ -124,9 +127,12 @@ const Navbar = () => {
         >
           <div className="font-light">
             <p className="tracking-wider text-white/50">E-mail</p>
-            <p className="text-xl tracking-widest lowercase text-pretty">
+            <a
+              href="mailto:tamkeenwebagency@gmail.com"
+              className="text-xl tracking-widest lowercase text-pretty hover:text-white"
+            >
               tamkeenwebagency@gmail.com
-            </p>
+            </a>
           </div>
           <div className="font-light">
             <p className="tracking-wider text-white/50">Social Media</p>
@@ -146,7 +152,24 @@ const Navbar = () => {
           </div>
         </div>
       </nav>
+      <button
+        type="button"
+        onClick={() => openForm("navbar")}
+        className="fixed z-50 items-center hidden h-20 gap-3 px-8 text-[15px] tracking-wider text-white uppercase transition-all duration-300 bg-black rounded-full cursor-pointer md:flex top-4 right-34 hover:bg-DarkLava"
+        style={
+          showBurger && !isOpen
+            ? { clipPath: "inset(0 0 0 0 round 999px)" }
+            : { clipPath: "inset(50% 50% 50% 50% round 999px)" }
+        }
+      >
+        Start your project
+        <span className="inline-block rounded-full size-2 bg-gold" />
+      </button>
       <div
+        role="button"
+        tabIndex={0}
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && toggleMenu()}
         className="fixed z-50 flex flex-col items-center justify-center gap-1 transition-all duration-300 bg-black rounded-full cursor-pointer w-14 h-14 md:w-20 md:h-20 top-4 right-10"
         onClick={toggleMenu}
         style={
