@@ -84,8 +84,8 @@ export const projects = [
     description:
       "My portfolio website, built with a 3D planet and innovative scroll-triggered animations. It has been recognized with a Mobile Excellence Award on Awwwards for its creative use of WebGL and GSAP scroll animations.",
     href: "https://tamkeenweb.netlify.app/",
-    image: "/assets/projects/3d_Awwards.png",
-    bgImage: "/assets/backgrounds/blanket.jpg",
+    image: "/assets/projects/3d_Awwards.webp",
+    bgImage: "/assets/backgrounds/blanket.webp",
     frameworks: [
       { id: 1, name: "React" },
       { id: 2, name: "Three.js" },
@@ -101,8 +101,8 @@ export const projects = [
     description:
       "Immersive digital portfolio with a 3D interactive planet, seamless scroll-triggered animations, and a high-end aesthetic.",
     href: "https://bihfih-electromenager.com/",
-    image: "/assets/projects/Appliance_repair.png",
-    bgImage: "/assets/backgrounds/curtains.jpg",
+    image: "/assets/projects/Appliance_repair.webp",
+    bgImage: "/assets/backgrounds/curtains.webp",
     frameworks: [
       { id: 1, name: "React" },
       { id: 2, name: "GSAP" },
@@ -115,8 +115,8 @@ export const projects = [
     description:
       "A cinematic landing experience with premium animation sequencing and high visual impact.",
     href: "https://tamkeennoir.netlify.app/",
-    image: "/assets/projects/Watch_concept.jpg",
-    bgImage: "/assets/backgrounds/map.jpg",
+    image: "/assets/projects/Watch_concept.webp",
+    bgImage: "/assets/backgrounds/map.webp",
     frameworks: [
       { id: 1, name: "Vanilla JS" },
       { id: 2, name: "CSS" },
@@ -130,8 +130,8 @@ export const projects = [
     description:
       "A Figma prototype of an automotive hero section, featuring a custom design system and an interactive color-switcher between three finishes. Used Smart Animate to prototype smooth transitions between the car image, background gradient, and accent colors",
     href: "https://www.instagram.com/p/DXr4saTDNd-/",
-    image: "/assets/projects/Aston_Martin.jpg",
-    bgImage: "/assets/backgrounds/poster.jpg",
+    image: "/assets/projects/Aston_Martin.webp",
+    bgImage: "/assets/backgrounds/poster.webp",
     frameworks: [
       { id: 1, name: "Figma" },
 
@@ -159,7 +159,7 @@ export const projects = [
   //     "A gaming platform featuring discounted titles, top sellers, and genre-based browsing.",
   //   href: "",
   //   image: "/assets/projects/game-store.jpg",
-  //   bgImage: "/assets/backgrounds/curtains.jpg",
+  //   bgImage: "/assets/backgrounds/curtains.webp",
   //   frameworks: [
   //     { id: 1, name: "Svelte" },
   //     { id: 2, name: "Node.js" },
@@ -168,6 +168,20 @@ export const projects = [
   //   ],
   // },
 ];
+// Choices in the contact form
+export const projectOptions = [
+  "Landing page",
+  "Business website",
+  "Redesign",
+  "Not sure yet",
+];
+export const budgetOptions = [
+  "Under 5k MAD",
+  "5k – 15k MAD",
+  "15k MAD +",
+  "Not sure yet",
+];
+
 export const socials = [
   { name: "Instagram", href: "https://www.instagram.com/tamkeenagency/" },
   {

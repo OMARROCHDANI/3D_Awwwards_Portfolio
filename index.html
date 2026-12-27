@@ -4,9 +4,40 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>awwwards-portfolio</title>
+    <title>Tamkeen | Web Design Studio</title>
+    <meta
+      name="description"
+      content="Tamkeen builds websites that look amazing, load fast and help businesses grow. Web design, motion and 3D from Morocco."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tamkeen" />
+    <meta property="og:url" content="https://tamkeenweb.netlify.app/" />
+    <meta property="og:title" content="Tamkeen | Web Design Studio" />
+    <meta
+      property="og:description"
+      content="We build websites that look amazing, load fast and help businesses grow."
+    />
+    <meta property="og:image" content="https://tamkeenweb.netlify.app/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <!-- Netlify reads this hidden form at deploy time so it accepts the
+         submissions sent by src/sections/Contact.jsx. Keep field names in sync. -->
+    <form name="project" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="whatsapp" />
+      <input name="project" />
+      <input name="budget" />
+      <input name="utm_source" />
+      <input name="utm_medium" />
+      <input name="utm_campaign" />
+      <input name="utm_content" />
+      <input name="utm_term" />
+      <input name="fbclid" />
+      <input name="gclid" />
+      <input name="landing_page" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

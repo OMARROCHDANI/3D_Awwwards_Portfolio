@@ -8,6 +8,7 @@ const AnimatedHeaderSection = ({
   text,
   textColor,
   withScrollTrigger = false,
+  children,
 }) => {
   const contextRef = useRef(null);
   const headerRef = useRef(null);
@@ -67,6 +68,7 @@ const AnimatedHeaderSection = ({
             text={text}
             className={`font-light uppercase value-text-responsive ${textColor}`}
           />
+          {children}
         </div>
       </div>
     </div>
