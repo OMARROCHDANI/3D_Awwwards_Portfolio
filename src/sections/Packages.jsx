@@ -106,7 +106,7 @@ const Packages = () => {
                     {t.packages.startingFrom}
                   </p>
                   <p className="mt-2 text-4xl uppercase whitespace-nowrap md:text-5xl">
-                    {pkg.price} <span className="text-gold">MAD</span>
+                    {pkg.price} <span className="text-gold">{t.currency ?? "MAD"}</span>
                   </p>
                 </div>
                 <span

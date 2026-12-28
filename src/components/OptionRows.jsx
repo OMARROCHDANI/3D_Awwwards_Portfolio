@@ -12,11 +12,11 @@ const OptionRows = ({ options, value, onPick, hint = () => "" }) => (
           type="button"
           aria-pressed={selected}
           onClick={() => onPick(option)}
-          className={`group flex items-center justify-between gap-4 py-4 text-left uppercase border-b border-white/20 cursor-pointer transition-colors duration-300 hover:text-white ${
+          className={`group flex items-center justify-between gap-4 py-4 text-start uppercase border-b border-white/20 cursor-pointer transition-colors duration-300 hover:text-white ${
             selected ? "text-white" : "text-white/70"
           }`}
         >
-          <span className="text-xl leading-tight transition-transform duration-300 md:text-2xl group-hover:translate-x-2">
+          <span className="text-xl leading-tight transition-transform duration-300 md:text-2xl group-hover:translate-x-2 rtl:group-hover:-translate-x-2">
             {option}
           </span>
           <span className="flex items-center gap-3 shrink-0">

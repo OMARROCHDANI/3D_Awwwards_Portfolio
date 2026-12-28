@@ -57,6 +57,7 @@ const Contact = () => {
               <div className="w-full h-px my-2 bg-white/30" />
               <a
                 href="tel:+212785628859"
+                dir="ltr"
                 className="text-xl lowercase md:text-2xl lg:text-3xl hover:text-white/80 transition-colors duration-200"
               >
                 +212 7 85 62 88 59

@@ -39,9 +39,9 @@ const Faq = () => {
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : index)}
-                className="flex items-center justify-between w-full gap-6 px-10 py-5 text-left cursor-pointer group"
+                className="flex items-center justify-between w-full gap-6 px-10 py-5 text-start cursor-pointer group"
               >
-                <h2 className="lg:text-[32px] text-[26px] leading-none transition-transform duration-300 md:group-hover:translate-x-2">
+                <h2 className="lg:text-[32px] text-[26px] leading-none transition-transform duration-300 md:group-hover:translate-x-2 rtl:md:group-hover:-translate-x-2">
                   {faq.question}
                 </h2>
                 <Icon

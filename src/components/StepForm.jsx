@@ -13,7 +13,7 @@ const STEPS = 3;
 // Price shown next to each package in step 1
 const priceOf = (option) => {
   const pkg = t.packages.list.find((p) => p.project === option);
-  return pkg ? `${t.form.from} ${pkg.price} MAD` : "";
+  return pkg ? `${t.form.from} ${pkg.price} ${t.currency ?? "MAD"}` : "";
 };
 
 const Field = ({ label, ...props }) => (
@@ -22,8 +22,8 @@ const Field = ({ label, ...props }) => (
       {label}
     </span>
     <input
-      className="w-full py-3 text-xl bg-transparent border-b outline-none md:text-2xl border-white/20 focus:border-white transition-colors duration-300 placeholder:text-white/25"
       {...props}
+      className={`w-full py-3 text-xl bg-transparent border-b outline-none md:text-2xl border-white/20 focus:border-white transition-colors duration-300 placeholder:text-white/25 ${props.className ?? ""}`}
     />
   </label>
 );
@@ -141,7 +141,7 @@ const StepForm = ({ location = "start" }) => {
             onClick={() => setStep(step - 1)}
             className="flex items-center gap-2 uppercase transition-colors duration-300 cursor-pointer hover:text-white"
           >
-            <Icon icon="lucide:arrow-left" className="size-4" />
+            <Icon icon="lucide:arrow-left" className="size-4 rtl:-scale-x-100" />
             {t.form.back}
           </button>
         )}
@@ -191,6 +191,8 @@ const StepForm = ({ location = "start" }) => {
                 label={t.form.whatsappNumber}
                 id={`${location}-whatsapp`}
                 type="tel"
+                dir="ltr"
+                className="rtl:text-right"
                 inputMode="tel"
                 autoComplete="tel"
                 placeholder="+212 6 .."

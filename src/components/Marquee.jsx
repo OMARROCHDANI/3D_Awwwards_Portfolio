@@ -145,6 +145,7 @@ const Marquee = ({
   return (
     <div
       ref={containerRef}
+      dir="ltr"
       className={`overflow-hidden w-full h-20 md:h-[100px] flex items-center marquee-text-responsive font-light uppercase whitespace-nowrap ${className}`}
     >
       <div className="flex">

@@ -74,7 +74,7 @@ const Process = () => {
       />
       <div ref={listRef} className="relative font-light">
         {/* progress line: grey track, black fill driven by scroll */}
-        <div className="absolute top-0 bottom-0 w-0.5 left-4 bg-black/10">
+        <div className="absolute top-0 bottom-0 w-0.5 start-4 bg-black/10">
           <div
             ref={fillRef}
             className="w-full h-full origin-top scale-y-0 bg-black"

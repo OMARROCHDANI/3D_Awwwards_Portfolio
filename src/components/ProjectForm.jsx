@@ -92,12 +92,13 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
         <input
           id={`${idPrefix}-whatsapp`}
           type="tel"
+          dir="ltr"
           inputMode="tel"
           autoComplete="tel"
           placeholder="+212 6 .."
           value={form.whatsapp}
           onChange={(e) => update("whatsapp")(e.target.value)}
-          className={inputClass}
+          className={`${inputClass} rtl:text-right`}
         />
       </label>
       <div className={fieldClassName}>

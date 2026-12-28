@@ -43,7 +43,7 @@ const ContactSummary = () => {
           <span className="transition-colors duration-500 text-gold group-hover:text-black">
             {q.gold}
           </span>{" "}
-          “
+          {q.close ?? "“"}
         </p>
       </button>
       <button

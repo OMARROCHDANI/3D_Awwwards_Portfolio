@@ -1,30 +1,47 @@
-import { lang, switchLang } from "../i18n";
+import { Fragment } from "react";
+import { lang, languages, switchLang } from "../i18n";
 
-// "FR · EN": the current language is solid, the other one faded.
-// On small phones only the other language shows, to save space.
+const labels = { fr: "FR", en: "EN", ar: "AR" };
+const names = { fr: "Français", en: "English", ar: "العربية" };
+
+// "FR · EN · AR": the current language is solid, the others faded.
+// On small phones only the two other languages show, to save space.
 const LangSwitch = ({ tone = "dark", className = "" }) => {
   const on = tone === "light" ? "text-white" : "text-black";
   const off =
     tone === "light"
-      ? "text-white/40 group-hover:text-white"
-      : "text-black/40 group-hover:text-black";
+      ? "text-white/40 hover:text-white"
+      : "text-black/40 hover:text-black";
+  const dot = tone === "light" ? "text-white/40" : "text-black/40";
+
+  const list = (codes) =>
+    codes.map((code, i) => (
+      <Fragment key={code}>
+        {i > 0 && <span className={dot}>&nbsp;·&nbsp;</span>}
+        <button
+          type="button"
+          onClick={() => switchLang(code)}
+          aria-label={names[code]}
+          aria-current={code === lang ? "true" : undefined}
+          className={`cursor-pointer transition-colors duration-300 ${
+            code === lang ? on : off
+          }`}
+        >
+          {labels[code]}
+        </button>
+      </Fragment>
+    ));
+
   return (
-    <button
-      type="button"
-      onClick={switchLang}
-      aria-label={lang === "fr" ? "Switch to English" : "Passer en français"}
-      className={`group text-sm font-light tracking-[0.2rem] sm:tracking-[0.3rem] uppercase whitespace-nowrap cursor-pointer ${className}`}
+    <div
+      dir="ltr"
+      className={`text-sm font-light tracking-[0.2rem] sm:tracking-[0.3rem] uppercase whitespace-nowrap ${className}`}
     >
-      <span className={`transition-colors duration-300 ${lang === "fr" ? `${on} hidden sm:inline` : off}`}>
-        FR
+      <span className="hidden sm:inline">{list(languages)}</span>
+      <span className="sm:hidden">
+        {list(languages.filter((code) => code !== lang))}
       </span>
-      <span className={`hidden sm:inline ${tone === "light" ? "text-white/40" : "text-black/40"}`}>
-        {" · "}
-      </span>
-      <span className={`transition-colors duration-300 ${lang === "en" ? `${on} hidden sm:inline` : off}`}>
-        EN
-      </span>
-    </button>
+    </div>
   );
 };
 
