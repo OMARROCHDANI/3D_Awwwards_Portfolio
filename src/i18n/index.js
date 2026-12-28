@@ -1,9 +1,28 @@
 import en from "./en";
 import fr from "./fr";
 import ar from "./ar";
+import qa from "./qa";
+import { market } from "../market";
 
 const texts = { en, fr, ar };
-export const languages = ["fr", "en", "ar"];
+const overrides = { qa };
+// Morocco: FR · EN · AR. Qatar: AR · EN.
+export const languages = market.languages;
+
+// Puts market texts over the base language (see qa.js).
+const merge = (base, extra) => {
+  if (extra == null) return base;
+  if (Array.isArray(base) && Array.isArray(extra)) {
+    if (typeof base[0] !== "object") return extra;
+    return base.map((item, i) => merge(item, extra[i]));
+  }
+  if (typeof base === "object" && typeof extra === "object") {
+    const out = { ...base };
+    Object.keys(extra).forEach((k) => (out[k] = merge(base[k], extra[k])));
+    return out;
+  }
+  return extra;
+};
 
 // Language is chosen once when the page loads:
 // 1. ?lang=fr|en|ar in the link (for ads), saved for next visits
@@ -27,13 +46,14 @@ const detect = () => {
     : [navigator.language || ""];
   const first = (browser[0] || "").toLowerCase();
   if (first.startsWith("ar")) return "ar";
+  if (!languages.includes("fr")) return "en";
   if (browser.some((l) => /^fr/i.test(l))) return "fr";
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   return zone === "Africa/Casablanca" ? "fr" : "en";
 };
 
 export const lang = detect();
-export const t = texts[lang];
+export const t = merge(texts[lang], overrides[market.code]?.[lang]);
 export const isRtl = lang === "ar";
 
 document.documentElement.lang = lang;

@@ -13,6 +13,7 @@ const ATTRIBUTION_PARAMS = [
   "utm_term",
   "fbclid",
   "gclid",
+  "ref", // partner link, e.g. /qa?ref=ali
 ];
 
 // Our event names mapped to Meta's standard events, so ads can optimize for them.

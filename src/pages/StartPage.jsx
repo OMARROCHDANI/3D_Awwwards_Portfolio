@@ -6,6 +6,7 @@ import StepForm from "../components/StepForm";
 import { WhatsappLink } from "../components/CtaLink";
 import LangSwitch from "../components/LangSwitch";
 import { t } from "../i18n";
+import { homePath } from "../market";
 import Packages from "../sections/Packages";
 import Works from "../sections/Works";
 import Process from "../sections/Process";
@@ -76,7 +77,7 @@ const StartHero = () => {
     >
       <header className="flex items-center justify-between gap-6 start-reveal">
         <a
-          href="/"
+          href={homePath}
           className="text-sm font-light tracking-[0.3rem] sm:tracking-[0.5rem] uppercase"
         >
           Tamkeen

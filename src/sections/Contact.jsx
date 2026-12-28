@@ -1,4 +1,5 @@
 import { useGSAP } from "@gsap/react";
+import { market } from "../market";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 import Marquee from "../components/Marquee";
 import ProjectForm from "../components/ProjectForm";
@@ -56,11 +57,11 @@ const Contact = () => {
               <h2>{t.contact.phone}</h2>
               <div className="w-full h-px my-2 bg-white/30" />
               <a
-                href="tel:+212785628859"
+                href={`tel:${market.phone.replace(/\s/g, "")}`}
                 dir="ltr"
                 className="text-xl lowercase md:text-2xl lg:text-3xl hover:text-white/80 transition-colors duration-200"
               >
-                +212 7 85 62 88 59
+                {market.phone}
               </a>
             </div>
             <div className="social-link">
