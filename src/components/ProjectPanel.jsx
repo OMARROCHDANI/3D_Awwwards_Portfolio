@@ -4,6 +4,8 @@ import gsap from "gsap";
 import { useLenis } from "lenis/react";
 import ProjectForm from "./ProjectForm";
 import { track } from "../lib/tracking";
+import { whatsappUrl } from "../lib/whatsapp";
+import { t } from "../i18n";
 
 // Same movement as the navbar menu: a black panel sliding in from the right.
 const ProjectPanel = () => {
@@ -73,7 +75,7 @@ const ProjectPanel = () => {
         ref={panelRef}
         tabIndex={-1}
         inert={!isOpen}
-        aria-label="Start your project"
+        aria-label={t.panel.subTitle}
         data-lenis-prevent
         className="fixed top-0 right-0 z-[60] flex flex-col w-full h-full gap-12 px-10 overflow-y-auto text-white bg-black outline-none md:w-1/2 md:border-l md:border-white/15 py-28 overscroll-contain"
       >
@@ -89,10 +91,10 @@ const ProjectPanel = () => {
 
         <div className="flex flex-col gap-6 panel-field">
           <p className="text-sm font-light tracking-[0.5rem] uppercase text-white/60">
-            Start your project
+            {t.panel.subTitle}
           </p>
           <h2 className="text-5xl uppercase md:text-6xl lg:text-8xl">
-            Let's talk
+            {t.panel.title}
           </h2>
         </div>
 
@@ -105,9 +107,9 @@ const ProjectPanel = () => {
         </div>
 
         <p className="text-sm font-light tracking-wider uppercase panel-field text-white/50 md:text-base">
-          Prefer to talk?{" "}
+          {t.panel.prefer}{" "}
           <a
-            href="https://wa.me/212785628859?text=Hi%20Tamkeen%2C%20I%27d%20like%20a%20website%20for%20my%20business."
+            href={whatsappUrl()}
             target="_blank"
             rel="noopener"
             onClick={() => track("whatsapp_click", { location: "panel" })}

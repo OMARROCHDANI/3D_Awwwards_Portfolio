@@ -3,18 +3,10 @@ import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 import { AnimatedTextLines } from "../components/AnimatedTextLines";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { SectionCta, WhatsappLink } from "../components/CtaLink";
+import { t } from "../i18n";
 
 const About = () => {
-  const text = `Passionate about meaningful digital experiences
-We build premium websites and applications
-from strategy to launch.`;
-  const aboutText = `Exceptional websites are built with purpose, not assumptions. Every project begins with research, evolves through strategy and design, and is engineered for performance, accessibility, and long-term growth.
-
-Our approach is simple:
-🔍 Understand before creating
-🎨 Design with intention
-⚙️ Build with precision
-🚀 Launch with confidence`;
   const imgRef = useRef(null);
   useGSAP(() => {
     gsap.to("#about", {
@@ -42,9 +34,9 @@ Our approach is simple:
   return (
     <section id="about" className="min-h-screen bg-black rounded-b-4xl">
       <AnimatedHeaderSection
-        subTitle={"Code with purpose, Built to scale"}
-        title={"About"}
-        text={text}
+        subTitle={t.about.subTitle}
+        title={t.about.title}
+        text={t.about.text}
         textColor={"text-white"}
         withScrollTrigger={true}
       />
@@ -52,12 +44,17 @@ Our approach is simple:
         <img
           ref={imgRef}
           src="/images/planet.webp"
-          alt="Tamkeen planet"
+          alt={t.about.imageAlt}
           loading="lazy"
           className="w-md rounded-3xl"
         />
-        <AnimatedTextLines text={aboutText} className={"w-full"} />
+        <AnimatedTextLines text={t.about.body} className={"w-full"} />
       </div>
+      <SectionCta tone="light" className="pb-16">
+        <WhatsappLink tone="light" location="about">
+          {t.about.whatsapp}
+        </WhatsappLink>
+      </SectionCta>
     </section>
   );
 };

@@ -3,6 +3,10 @@ import { socials } from "../constants";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Link } from "react-scroll";
+import { StartProjectLink } from "../components/CtaLink";
+import { openProjectPanel } from "../lib/projectPanel";
+import LangSwitch from "../components/LangSwitch";
+import { t } from "../i18n";
 
 const Navbar = () => {
   const navRef = useRef(null);
@@ -102,17 +106,19 @@ const Navbar = () => {
         className="fixed z-50 flex flex-col justify-between w-full h-full px-10 uppercase bg-black text-white/80 py-28 gap-y-10 md:w-1/2 md:left-1/2 overflow-y-auto"
       >
         <div className="flex flex-col text-5xl gap-y-2 md:text-6xl lg:text-8xl">
-          {["home", "services", "about", "work", "contact"].map(
+          {["home", "packages", "work", "services", "about", "faq", "contact"].map(
             (section, index) => (
               <div key={index} ref={(el) => (linksRef.current[index] = el)}>
                 <Link
                   className="transition-all duration-300 cursor-pointer hover:text-white"
                   to={`${section}`}
+                  href={`#${section}`}
                   smooth
                   offset={0}
                   duration={2000}
+                  onClick={toggleMenu}
                 >
-                  {section}
+                  {t.nav.links[section]}
                 </Link>
               </div>
             ),
@@ -122,8 +128,15 @@ const Navbar = () => {
           ref={contactRef}
           className="flex flex-col flex-wrap justify-between gap-8 md:flex-row"
         >
+          <div className="flex flex-wrap items-center justify-between w-full gap-6">
+            <StartProjectLink tone="light" onClick={() => {
+              toggleMenu();
+              openProjectPanel();
+            }} />
+            <LangSwitch tone="light" />
+          </div>
           <div className="font-light">
-            <p className="tracking-wider text-white/50">E-mail</p>
+            <p className="tracking-wider text-white/50">{t.nav.email}</p>
             <a
               href="mailto:tamkeenwebstudio@gmail.com"
               className="text-xl tracking-widest lowercase text-pretty hover:text-white transition-colors duration-300"
@@ -132,12 +145,14 @@ const Navbar = () => {
             </a>
           </div>
           <div className="font-light">
-            <p className="tracking-wider text-white/50">Social Media</p>
+            <p className="tracking-wider text-white/50">{t.nav.social}</p>
             <div className="flex flex-col flex-wrap md:flex-row gap-x-2">
               {socials.map((social, index) => (
                 <a
                   key={index}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm leading-loose tracking-widest uppercase hover:text-white transition-colors duration-300"
                 >
                   {"{ "}
@@ -149,7 +164,10 @@ const Navbar = () => {
           </div>
         </div>
       </nav>
-      <div
+      <button
+        type="button"
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isOpen}
         className="fixed z-50 flex flex-col items-center justify-center gap-1 transition-all duration-300 bg-black rounded-full cursor-pointer w-14 h-14 md:w-20 md:h-20 top-4 right-10"
         onClick={toggleMenu}
         style={
@@ -166,7 +184,7 @@ const Navbar = () => {
           ref={bottomLineRef}
           className="block w-8 h-0.5 bg-white rounded-full origin-center"
         ></span>
-      </div>
+      </button>
     </>
   );
 };
