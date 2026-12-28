@@ -1,6 +1,7 @@
 import { getAttribution } from "./tracking";
 import { whatsappUrl } from "./whatsapp";
 import { t } from "../i18n";
+import { market } from "../market";
 
 // Google Apps Script web app on the "Tamkeen Leads" sheet
 // (tamkeenwebstudio@gmail.com): saves each request as a row and emails it.
@@ -10,7 +11,12 @@ const SHEET_ENDPOINT =
 // Sends a project request two ways at once; resolves if either one works,
 // rejects if both fail.
 export const sendLead = (form, honeypot = "") => {
-  const data = { ...form, ...getAttribution() };
+  const data = {
+    landing_page: window.location.href,
+    ...form,
+    ...getAttribution(),
+    market: market.code.toUpperCase(),
+  };
 
   // 1. Google Sheet: adds a row and emails the inbox.
   const sheet = fetch(SHEET_ENDPOINT, {
