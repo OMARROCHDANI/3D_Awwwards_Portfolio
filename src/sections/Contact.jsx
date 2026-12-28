@@ -5,17 +5,10 @@ import ProjectForm from "../components/ProjectForm";
 import { socials } from "../constants";
 import { track } from "../lib/tracking";
 import gsap from "gsap";
+import { t } from "../i18n";
 
 const Contact = () => {
-  const text = `Great brands aren't built by chance.
-Neither are great websites.`;
-  const items = [
-    "Empowering digital growth.",
-    "Empowering digital growth.",
-    "Empowering digital growth.",
-    "Empowering digital growth.",
-    "Empowering digital growth.",
-  ];
+  const items = Array(5).fill(t.contact.marquee);
   useGSAP(() => {
     gsap.from(".social-link", {
       y: 100,
@@ -36,9 +29,9 @@ Neither are great websites.`;
     >
       <div>
         <AnimatedHeaderSection
-          subTitle={"Built Beyond Expectations"}
-          title={"Contact"}
-          text={text}
+          subTitle={t.contact.subTitle}
+          title={t.contact.title}
+          text={t.contact.text}
           textColor={"text-white"}
           withScrollTrigger={true}
         />
@@ -50,7 +43,7 @@ Neither are great websites.`;
           />
           <div className="flex flex-col w-full gap-10">
             <div className="social-link">
-              <h2>E-mail</h2>
+              <h2>{t.contact.email}</h2>
               <div className="w-full h-px my-2 bg-white/30" />
               <a
                 href="mailto:tamkeenwebstudio@gmail.com"
@@ -60,7 +53,7 @@ Neither are great websites.`;
               </a>
             </div>
             <div className="social-link">
-              <h2>Phone</h2>
+              <h2>{t.contact.phone}</h2>
               <div className="w-full h-px my-2 bg-white/30" />
               <a
                 href="tel:+212785628859"
@@ -70,7 +63,7 @@ Neither are great websites.`;
               </a>
             </div>
             <div className="social-link">
-              <h2>Social Media</h2>
+              <h2>{t.contact.social}</h2>
               <div className="w-full h-px my-2 bg-white/30" />
               <div className="flex flex-wrap gap-2">
                 {socials.map((social, index) => (

@@ -1,5 +1,6 @@
 import { getAttribution } from "./tracking";
 import { whatsappUrl } from "./whatsapp";
+import { t } from "../i18n";
 
 // Google Apps Script web app on the "Tamkeen Leads" sheet
 // (tamkeenwebstudio@gmail.com): saves each request as a row and emails it.
@@ -37,7 +38,4 @@ export const sendLead = (form, honeypot = "") => {
 };
 
 // Fallback when sending fails: the same request, prefilled on WhatsApp.
-export const leadWhatsappUrl = (form) =>
-  whatsappUrl(
-    `Hi Tamkeen, I'm ${form.name}. Project: ${form.project || "-"}. Budget: ${form.budget || "-"}.`,
-  );
+export const leadWhatsappUrl = (form) => whatsappUrl(t.form.leadMessage(form));

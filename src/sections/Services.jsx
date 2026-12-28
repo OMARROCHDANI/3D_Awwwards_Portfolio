@@ -1,14 +1,13 @@
 import { useRef } from "react";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
-import { servicesData } from "../constants";
 import { StartProjectLink } from "../components/CtaLink";
+import { t } from "../i18n";
+
+const servicesData = t.services.list;
 import { useMediaQuery } from "react-responsive";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 const Services = () => {
-  const text = `We build strategic websites and digital experiences that help businesses
-   grow with clarity, performance, and confidence. 
-Insha'Allah`;
   const serviceRefs = useRef([]);
   const isDesktop = useMediaQuery({ minWidth: "48rem" }); //768px
   useGSAP(() => {
@@ -29,9 +28,9 @@ Insha'Allah`;
   return (
     <section id="services" className="min-h-screen bg-black rounded-t-4xl">
       <AnimatedHeaderSection
-        subTitle={"Beyond the screen, Beyond expectations."}
-        title={"Service"}
-        text={text}
+        subTitle={t.services.subTitle}
+        title={t.services.title}
+        text={t.services.text}
         textColor={"text-white"}
         withScrollTrigger={true}
       />
@@ -54,7 +53,7 @@ Insha'Allah`;
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <h2 className="text-4xl lg:text-5xl">{service.title}</h2>
                 <StartProjectLink tone="light" strong={false}>
-                  Get a quote
+                  {t.services.quote}
                 </StartProjectLink>
               </div>
               <p className="text-xl leading-relaxed tracking-widest lg:text-2xl text-white/60 text-pretty">

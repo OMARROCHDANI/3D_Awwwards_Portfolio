@@ -3,23 +3,13 @@ import Marquee from "../components/Marquee";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { openProjectPanel } from "../lib/projectPanel";
+import { t } from "../i18n";
 
 const ContactSummary = () => {
   const containerRef = useRef(null);
-  const items = [
-    "Innovation",
-    "Precision",
-    "Trust",
-    "Collaboration",
-    "Excellence",
-  ];
-  const items2 = [
-    "start your project",
-    "start your project",
-    "start your project",
-    "start your project",
-    "start your project",
-  ];
+  const items = t.contactSummary.values;
+  const items2 = Array(5).fill(t.contactSummary.marquee);
+  const q = t.contactSummary.quote;
 
   useGSAP(() => {
     gsap.to(containerRef.current, {
@@ -46,12 +36,12 @@ const ContactSummary = () => {
         className="overflow-hidden font-light text-center cursor-pointer contact-text-responsive group"
       >
         <p>
-          “ Let’s build a <br />
-          <span className="font-normal">memorable</span> &{" "}
-          <span className="italic">inspiring</span> <br />
-          website{" "}
+          {q.start} <br />
+          <span className="font-normal">{q.bold}</span> {q.and}{" "}
+          <span className="italic">{q.italic}</span> <br />
+          {q.end && `${q.end} `}
           <span className="transition-colors duration-500 text-gold group-hover:text-black">
-            together
+            {q.gold}
           </span>{" "}
           “
         </p>

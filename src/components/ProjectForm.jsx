@@ -1,28 +1,12 @@
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { useEffect, useState } from "react";
-import { projectOptions, budgetOptions } from "../constants";
+import OptionRows from "./OptionRows";
 import { track } from "../lib/tracking";
 import { sendLead, leadWhatsappUrl } from "../lib/leads";
+import { t } from "../i18n";
 
-export const Choice = ({ options, value, onChange }) => (
-  <div className="flex flex-wrap gap-x-4 gap-y-2">
-    {options.map((option) => (
-      <button
-        key={option}
-        type="button"
-        aria-pressed={value === option}
-        onClick={() => onChange(option)}
-        className={`text-sm leading-loose tracking-wider uppercase md:text-lg cursor-pointer transition-colors duration-200 ${
-          value === option ? "text-white" : "text-white/40 hover:text-white/80"
-        }`}
-      >
-        {"{ "}
-        {option}
-        {" }"}
-      </button>
-    ))}
-  </div>
-);
+const inputClass =
+  "w-full text-xl normal-case bg-transparent outline-none md:text-2xl lg:text-3xl placeholder:text-white/25";
 
 // The project request form, used in the Contact section and the slide-in panel.
 // `fieldClassName` lets each place animate its own fields.
@@ -48,9 +32,9 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim()) return setError("Please write your name.");
+    if (!form.name.trim()) return setError(t.form.errorName);
     if (form.whatsapp.replace(/\D/g, "").length < 8)
-      return setError("Please write a WhatsApp number we can reach.");
+      return setError(t.form.errorPhone);
     setError("");
     setStatus("sending");
     try {
@@ -65,11 +49,12 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
   if (status === "sent") {
     return (
       <div className={fieldClassName}>
-        <h2>Thank you, {form.name.trim()}</h2>
+        <h2>
+          {t.form.thanks} {form.name.trim()}
+        </h2>
         <div className="w-full h-px my-2 bg-white/30" />
         <p className="text-xl normal-case md:text-2xl lg:text-3xl text-white/60">
-          We received your request and will get back to you on WhatsApp very
-          soon.
+          {t.form.received}
         </p>
       </div>
     );
@@ -89,20 +74,20 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
         autoComplete="off"
       />
       <label className={`group ${fieldClassName}`}>
-        <h2>Your name</h2>
+        <h2>{t.form.name}</h2>
         <div className="w-full h-px my-2 transition-colors duration-300 bg-white/30 group-focus-within:bg-white" />
         <input
           id={`${idPrefix}-name`}
           type="text"
           autoComplete="name"
-          placeholder="write your name"
+          placeholder={t.form.namePlaceholder}
           value={form.name}
           onChange={(e) => update("name")(e.target.value)}
-          className="w-full text-xl normal-case bg-transparent outline-none md:text-2xl lg:text-3xl placeholder:text-white/25 placeholder:lowercase"
+          className={inputClass}
         />
       </label>
       <label className={`group ${fieldClassName}`}>
-        <h2>WhatsApp</h2>
+        <h2>{t.form.whatsapp}</h2>
         <div className="w-full h-px my-2 transition-colors duration-300 bg-white/30 group-focus-within:bg-white" />
         <input
           id={`${idPrefix}-whatsapp`}
@@ -112,25 +97,23 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
           placeholder="+212 6 .."
           value={form.whatsapp}
           onChange={(e) => update("whatsapp")(e.target.value)}
-          className="w-full text-xl normal-case bg-transparent outline-none md:text-2xl lg:text-3xl placeholder:text-white/25"
+          className={inputClass}
         />
       </label>
       <div className={fieldClassName}>
-        <h2>Project</h2>
-        <div className="w-full h-px my-2 bg-white/30" />
-        <Choice
-          options={projectOptions}
+        <h2 className="mb-4">{t.form.project}</h2>
+        <OptionRows
+          options={t.form.projectOptions}
           value={form.project}
-          onChange={update("project")}
+          onPick={update("project")}
         />
       </div>
       <div className={fieldClassName}>
-        <h2>Budget</h2>
-        <div className="w-full h-px my-2 bg-white/30" />
-        <Choice
-          options={budgetOptions}
+        <h2 className="mb-4">{t.form.budget}</h2>
+        <OptionRows
+          options={t.form.budgetOptions}
           value={form.budget}
-          onChange={update("budget")}
+          onPick={update("budget")}
         />
       </div>
       <div className={`flex flex-col gap-4 ${fieldClassName}`}>
@@ -144,7 +127,7 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
         )}
         {status === "error" && (
           <p className="text-base normal-case md:text-xl text-white/60">
-            We couldn't send the form.{" "}
+            {t.form.failed}{" "}
             <a
               href={leadWhatsappUrl(form)}
               target="_blank"
@@ -154,17 +137,20 @@ const ProjectForm = ({ idPrefix, fieldClassName = "", location }) => {
               }
               className="text-white underline underline-offset-4"
             >
-              Send it on WhatsApp instead
+              {t.form.failedLink}
             </a>
           </p>
         )}
         <button
           type="submit"
           disabled={status === "sending"}
-          className="flex items-center gap-3 uppercase transition-all duration-300 cursor-pointer w-fit hover:gap-6 hover:text-gold disabled:opacity-50"
+          className="flex items-center justify-between w-full py-4 uppercase transition-colors duration-300 border-t-2 border-white cursor-pointer group hover:text-gold hover:border-gold disabled:opacity-50"
         >
-          {status === "sending" ? "Sending..." : "Send request"}
-          <Icon icon="lucide:arrow-up-right" className="size-7" />
+          {status === "sending" ? t.form.sending : t.form.send}
+          <Icon
+            icon="lucide:arrow-up-right"
+            className="transition-transform duration-300 size-7 group-hover:rotate-45"
+          />
         </button>
       </div>
     </form>

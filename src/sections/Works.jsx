@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react/dist/iconify.js";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 import { projects } from "../constants";
 import { SectionCta, StartProjectLink } from "../components/CtaLink";
+import { t } from "../i18n";
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -11,9 +12,6 @@ const Works = () => {
   const previewRef = useRef(null);
 
   const [currentIndex, setCurrentIndex] = useState(null);
-  const text = `Digital work built with design, motion 
-  and 3D elements to create 
-real impact.`;
   const mouse = useRef({ x: 0, y: 0 });
   const moveX = useRef(null);
   const moveY = useRef(null);
@@ -102,9 +100,9 @@ real impact.`;
   return (
     <section id="work" className="flex flex-col min-h-screen">
       <AnimatedHeaderSection
-        subTitle={"Logic meets Aesthetics, Seamlessly"}
-        title={"Works"}
-        text={text}
+        subTitle={t.works.subTitle}
+        title={t.works.title}
+        text={t.works.text}
         textColor={"text-black"}
         withScrollTrigger={true}
       />
@@ -132,7 +130,7 @@ real impact.`;
             {/* title */}
             <div className="flex justify-between px-10 text-black transition-all duration-500 md:group-hover:px-12 md:group-hover:text-white">
               <h2 className="lg:text-[32px] text-[26px] leading-none">
-                {project.name}
+                {t.works.names[project.id] ?? project.name}
               </h2>
               <Icon icon="lucide:arrow-up-right" className="md:size-6 size-5" />
             </div>
@@ -178,7 +176,7 @@ real impact.`;
           )}
         </div>
       </div>
-      <SectionCta lead="Want a website like these?" className="pt-16 pb-10">
+      <SectionCta lead={t.works.lead} className="pt-16 pb-10">
         <StartProjectLink />
       </SectionCta>
     </section>

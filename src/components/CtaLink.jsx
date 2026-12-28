@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react/dist/iconify.js";
 import { openProjectPanel } from "../lib/projectPanel";
 import { track } from "../lib/tracking";
 import { whatsappUrl } from "../lib/whatsapp";
+import { t } from "../i18n";
 
 const size = "text-lg sm:text-2xl md:text-[20px] lg:text-[24px]";
 
@@ -48,14 +49,14 @@ export const CtaLink = ({
   );
 };
 
-export const StartProjectLink = ({ children = "Start your project", ...props }) => (
+export const StartProjectLink = ({ children = t.cta.start, ...props }) => (
   <CtaLink onClick={() => openProjectPanel()} {...props}>
     {children}
   </CtaLink>
 );
 
 export const WhatsappLink = ({
-  children = "Chat on WhatsApp",
+  children = t.cta.whatsapp,
   location,
   message,
   ...props

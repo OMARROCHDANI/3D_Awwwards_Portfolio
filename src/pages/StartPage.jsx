@@ -4,6 +4,8 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import StepForm from "../components/StepForm";
 import { WhatsappLink } from "../components/CtaLink";
+import LangSwitch from "../components/LangSwitch";
+import { t } from "../i18n";
 import Packages from "../sections/Packages";
 import Works from "../sections/Works";
 import Process from "../sections/Process";
@@ -13,8 +15,14 @@ import Contact from "../sections/Contact";
 
 // The page ads point to (/start): the form is on the first screen,
 // then price, proof, process and answers. No menu, no 3D, so it loads fast.
-// Business types the headline cycles through
-const words = ["restaurant", "shop", "clinic", "business"];
+// Business types the headline cycles through. An ad can lock one word with
+// ?for=restaurant (letters, spaces, ' and - only, up to 20 characters).
+const lockedWord = (() => {
+  const value = new URLSearchParams(window.location.search).get("for") || "";
+  const word = value.trim().replace(/[-_]+/g, " ");
+  return /^[\p{L}' ]{2,20}$/u.test(word) ? word.toLowerCase() : "";
+})();
+const words = lockedWord ? [lockedWord] : t.start.words;
 
 const StartHero = () => {
   const heroRef = useRef(null);
@@ -31,18 +39,31 @@ const StartHero = () => {
     // Rotating word: the current word slides up and out, the next one
     // slides up into place, on a loop.
     const els = gsap.utils.toArray(".rotating-word", heroRef.current);
-    gsap.set(els, { yPercent: 110 });
-    gsap.set(els[0], { yPercent: 0 });
+    if (els.length < 2) return;
+    gsap.set(els, { yPercent: 110, autoAlpha: 0 });
+    gsap.set(els[0], { yPercent: 0, autoAlpha: 1 });
     const loop = gsap.timeline({ repeat: -1, delay: 1.2 });
     els.forEach((el, i) => {
       const next = els[(i + 1) % els.length];
       loop
-        .to(el, { yPercent: -110, duration: 0.7, ease: "power3.inOut" }, "+=1.6")
+        .to(
+          el,
+          { yPercent: -110, autoAlpha: 0, duration: 0.6, ease: "power3.in" },
+          "+=1.8",
+        )
         .fromTo(
           next,
-          { yPercent: 110 },
-          { yPercent: 0, duration: 0.7, ease: "power3.inOut" },
-          "<",
+          { yPercent: 110, autoAlpha: 0 },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            duration: 0.6,
+            ease: "power3.out",
+            // don't apply the start values now: the last step loops back to
+            // the first word, which must stay visible until its turn
+            immediateRender: false,
+          },
+          "-=0.15",
         );
     });
   }, []);
@@ -56,25 +77,28 @@ const StartHero = () => {
       <header className="flex items-center justify-between gap-6 start-reveal">
         <a
           href="/"
-          className="text-sm font-light tracking-[0.5rem] uppercase"
+          className="text-sm font-light tracking-[0.3rem] sm:tracking-[0.5rem] uppercase"
         >
           Tamkeen
         </a>
-        <WhatsappLink strong={false} location="start-top">
-          WhatsApp
-        </WhatsappLink>
+        <div className="flex items-center gap-5 md:gap-10">
+          <LangSwitch />
+          <WhatsappLink strong={false} location="start-top">
+            WhatsApp
+          </WhatsappLink>
+        </div>
       </header>
       <div className="grid items-center flex-1 gap-12 pt-12 lg:grid-cols-2 lg:gap-20">
         <div className="flex flex-col min-w-0 gap-8">
           <p className="text-sm font-light tracking-[0.5rem] uppercase start-reveal">
-            Web Design Studio · Morocco
+            {t.start.subTitle}
           </p>
           <h1
-            aria-label="A website that brings clients to your business"
+            aria-label={`${t.start.headline} ${lockedWord || t.start.fallbackWord}`}
             className="text-5xl font-light leading-[1.05] md:text-6xl xl:text-7xl text-balance start-reveal"
           >
             <span aria-hidden="true">
-              A website that brings clients to your{" "}
+              {t.start.headline}{" "}
               {/* all words share one cell, so the width never jumps */}
               <span className="inline-grid overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em] pr-[0.08em]">
                 {words.map((word) => (
@@ -89,10 +113,10 @@ const StartHero = () => {
             </span>
           </h1>
           <p className="font-light uppercase value-text-responsive start-reveal">
-            From 1,500 MAD · Ready in 7 days
+            {t.start.price}
           </p>
           <p className="text-sm tracking-[0.2rem] md:tracking-[0.3rem] uppercase text-gold start-reveal">
-            Launch offer · First 10 clients · Reply within 2 hours
+            {t.start.trust}
           </p>
         </div>
         <div
@@ -119,7 +143,7 @@ const StartContent = () => {
   }, [lenis]);
 
   useEffect(() => {
-    document.title = "Tamkeen | A professional website for your business";
+    document.title = t.start.docTitle;
   }, []);
 
   return (

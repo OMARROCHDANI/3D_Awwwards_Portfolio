@@ -4,12 +4,9 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 import { SectionCta, WhatsappLink } from "../components/CtaLink";
-import { faqs } from "../constants";
+import { t } from "../i18n";
 
 const Faq = () => {
-  const text = `Clear answers about price,
-time, payment and
-what happens after launch.`;
   const [open, setOpen] = useState(0);
   const listRef = useRef(null);
 
@@ -27,14 +24,14 @@ what happens after launch.`;
   return (
     <section id="faq" className="flex flex-col pb-20">
       <AnimatedHeaderSection
-        subTitle={"Before you ask"}
-        title={"FAQ"}
-        text={text}
+        subTitle={t.faq.subTitle}
+        title={t.faq.title}
+        text={t.faq.text}
         textColor={"text-black"}
         withScrollTrigger={true}
       />
       <div ref={listRef} className="flex flex-col font-light">
-        {faqs.map((faq, index) => {
+        {t.faq.list.map((faq, index) => {
           const isOpen = open === index;
           return (
             <div key={faq.question}>
@@ -70,12 +67,12 @@ what happens after launch.`;
           );
         })}
       </div>
-      <SectionCta lead="Other question?" className="pt-16">
+      <SectionCta lead={t.faq.lead} className="pt-16">
         <WhatsappLink
           location="faq"
-          message="Hi Tamkeen, I have a question about your websites."
+          message={t.faq.askMessage}
         >
-          Ask on WhatsApp
+          {t.faq.ask}
         </WhatsappLink>
       </SectionCta>
     </section>

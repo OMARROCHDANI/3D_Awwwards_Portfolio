@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { projectOptions, budgetOptions, packages } from "../constants";
+import OptionRows from "./OptionRows";
+import { t } from "../i18n";
 import { track } from "../lib/tracking";
 import { sendLead, leadWhatsappUrl } from "../lib/leads";
 import { whatsappUrl } from "../lib/whatsapp";
@@ -11,46 +12,9 @@ const STEPS = 3;
 
 // Price shown next to each package in step 1
 const priceOf = (option) => {
-  const pkg = packages.find((p) => p.project === option);
-  return pkg ? `From ${pkg.price} MAD` : "";
+  const pkg = t.packages.list.find((p) => p.project === option);
+  return pkg ? `${t.form.from} ${pkg.price} MAD` : "";
 };
-
-// One choice per row, like the Works and FAQ lists
-const Options = ({ options, value, onPick, hint = () => "" }) => (
-  <div className="flex flex-col border-t border-white/20">
-    {options.map((option) => {
-      const selected = value === option;
-      return (
-        <button
-          key={option}
-          type="button"
-          aria-pressed={selected}
-          onClick={() => onPick(option)}
-          className={`group flex items-center justify-between gap-4 py-4 text-left uppercase border-b border-white/20 cursor-pointer transition-colors duration-300 hover:text-white ${
-            selected ? "text-white" : "text-white/70"
-          }`}
-        >
-          <span className="text-xl transition-transform duration-300 md:text-2xl group-hover:translate-x-2">
-            {option}
-          </span>
-          <span className="flex items-center gap-3 shrink-0">
-            {hint(option) && (
-              <span className="hidden text-xs tracking-[0.2rem] sm:inline text-white/40">
-                {hint(option)}
-              </span>
-            )}
-            <Icon
-              icon="lucide:arrow-up-right"
-              className={`size-5 transition-transform duration-300 group-hover:rotate-45 ${
-                selected ? "text-gold" : ""
-              }`}
-            />
-          </span>
-        </button>
-      );
-    })}
-  </div>
-);
 
 const Field = ({ label, ...props }) => (
   <label className="flex flex-col group">
@@ -63,12 +27,6 @@ const Field = ({ label, ...props }) => (
     />
   </label>
 );
-
-const questions = [
-  "What do you need?",
-  "What is your budget?",
-  "Where can we reach you?",
-];
 
 // The ad page form: one easy question per step, name and number last.
 const StepForm = ({ location = "start" }) => {
@@ -113,9 +71,9 @@ const StepForm = ({ location = "start" }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim()) return setError("Please write your name.");
+    if (!form.name.trim()) return setError(t.form.errorName);
     if (form.whatsapp.replace(/\D/g, "").length < 8)
-      return setError("Please write a WhatsApp number we can reach.");
+      return setError(t.form.errorPhone);
     setError("");
     setStatus("sending");
     try {
@@ -131,13 +89,13 @@ const StepForm = ({ location = "start" }) => {
     return (
       <div ref={stepRef} className="flex flex-col gap-6 font-light">
         <p className="text-xs tracking-[0.3rem] uppercase text-gold">
-          Request sent
+          {t.form.sent}
         </p>
         <h2 className="text-3xl uppercase md:text-4xl">
-          Thank you, {form.name.trim()}
+          {t.form.thanks} {form.name.trim()}
         </h2>
         <p className="text-lg leading-relaxed md:text-xl text-white/60">
-          We received your request and will reply on WhatsApp very soon.
+          {t.form.received}
         </p>
         <a
           href={whatsappUrl()}
@@ -148,7 +106,7 @@ const StepForm = ({ location = "start" }) => {
           }
           className="flex items-center justify-between py-4 text-xl uppercase border-t border-white/20 md:text-2xl group hover:text-gold transition-colors duration-300"
         >
-          In a hurry? Chat on WhatsApp
+          {t.form.hurry}
           <Icon
             icon="lucide:arrow-up-right"
             className="transition-transform duration-300 size-5 group-hover:rotate-45"
@@ -184,7 +142,7 @@ const StepForm = ({ location = "start" }) => {
             className="flex items-center gap-2 uppercase transition-colors duration-300 cursor-pointer hover:text-white"
           >
             <Icon icon="lucide:arrow-left" className="size-4" />
-            Back
+            {t.form.back}
           </button>
         )}
       </div>
@@ -200,19 +158,19 @@ const StepForm = ({ location = "start" }) => {
       </div>
 
       <div ref={stepRef} key={step} className="flex flex-col gap-8">
-        <h2 className="text-3xl uppercase md:text-4xl">{questions[step]}</h2>
+        <h2 className="text-3xl uppercase md:text-4xl">{t.form.questions[step]}</h2>
 
         {step === 0 && (
-          <Options
-            options={projectOptions}
+          <OptionRows
+            options={t.form.projectOptions}
             value={form.project}
             onPick={pick("project")}
             hint={priceOf}
           />
         )}
         {step === 1 && (
-          <Options
-            options={budgetOptions}
+          <OptionRows
+            options={t.form.budgetOptions}
             value={form.budget}
             onPick={pick("budget")}
           />
@@ -221,16 +179,16 @@ const StepForm = ({ location = "start" }) => {
           <>
             <div className="flex flex-col gap-8">
               <Field
-                label="Your name"
+                label={t.form.name}
                 id={`${location}-name`}
                 type="text"
                 autoComplete="name"
-                placeholder="Write your name"
+                placeholder={t.form.namePlaceholder}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
               <Field
-                label="WhatsApp number"
+                label={t.form.whatsappNumber}
                 id={`${location}-whatsapp`}
                 type="tel"
                 inputMode="tel"
@@ -249,7 +207,7 @@ const StepForm = ({ location = "start" }) => {
             )}
             {status === "error" && (
               <p className="text-base md:text-lg text-white/60">
-                We couldn't send the form.{" "}
+                {t.form.failed}{" "}
                 <a
                   href={leadWhatsappUrl(form)}
                   target="_blank"
@@ -259,7 +217,7 @@ const StepForm = ({ location = "start" }) => {
                   }
                   className="text-white underline underline-offset-4"
                 >
-                  Send it on WhatsApp instead
+                  {t.form.failedLink}
                 </a>
               </p>
             )}
@@ -268,7 +226,7 @@ const StepForm = ({ location = "start" }) => {
               disabled={status === "sending"}
               className="flex items-center justify-between w-full py-4 text-xl uppercase transition-colors duration-300 border-t-2 border-white cursor-pointer md:text-2xl group hover:text-gold hover:border-gold disabled:opacity-50"
             >
-              {status === "sending" ? "Sending..." : "Send request"}
+              {status === "sending" ? t.form.sending : t.form.send}
               <Icon
                 icon="lucide:arrow-up-right"
                 className="transition-transform duration-300 size-6 group-hover:rotate-45"

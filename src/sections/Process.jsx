@@ -7,12 +7,9 @@ import {
   StartProjectLink,
   WhatsappLink,
 } from "../components/CtaLink";
-import { processSteps } from "../constants";
+import { t } from "../i18n";
 
 const Process = () => {
-  const text = `Four simple steps from
-your first message to a website
-that works for your business.`;
   const listRef = useRef(null);
   const fillRef = useRef(null);
 
@@ -69,9 +66,9 @@ that works for your business.`;
   return (
     <section id="process" className="flex flex-col pb-20">
       <AnimatedHeaderSection
-        subTitle={"Simple, clear, on time"}
-        title={"Process"}
-        text={text}
+        subTitle={t.process.subTitle}
+        title={t.process.title}
+        text={t.process.text}
         textColor={"text-black"}
         withScrollTrigger={true}
       />
@@ -83,7 +80,7 @@ that works for your business.`;
             className="w-full h-full origin-top scale-y-0 bg-black"
           />
         </div>
-        {processSteps.map((step, index) => (
+        {t.process.steps.map((step, index) => (
           <div key={step.title} className="process-step">
             <div className="grid grid-cols-[auto_1fr] gap-x-12 px-10 py-8 process-content">
               <span className="pt-2 text-lg process-number text-black/30">
@@ -101,16 +98,16 @@ that works for your business.`;
                 </p>
               </div>
             </div>
-            {index < processSteps.length - 1 && (
+            {index < t.process.steps.length - 1 && (
               <div className="w-full h-px bg-black/30" />
             )}
           </div>
         ))}
       </div>
-      <SectionCta lead="Step 1 is free:" className="pt-16">
-        <StartProjectLink>Book your call</StartProjectLink>
+      <SectionCta lead={t.process.lead} className="pt-16">
+        <StartProjectLink>{t.process.book}</StartProjectLink>
         <WhatsappLink strong={false} location="process">
-          Or WhatsApp
+          {t.process.orWhatsapp}
         </WhatsappLink>
       </SectionCta>
     </section>

@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { Link } from "react-scroll";
 import { StartProjectLink } from "../components/CtaLink";
 import { openProjectPanel } from "../lib/projectPanel";
+import LangSwitch from "../components/LangSwitch";
+import { t } from "../i18n";
 
 const Navbar = () => {
   const navRef = useRef(null);
@@ -115,7 +117,7 @@ const Navbar = () => {
                   duration={2000}
                   onClick={toggleMenu}
                 >
-                  {section}
+                  {t.nav.links[section]}
                 </Link>
               </div>
             ),
@@ -125,14 +127,15 @@ const Navbar = () => {
           ref={contactRef}
           className="flex flex-col flex-wrap justify-between gap-8 md:flex-row"
         >
-          <div className="w-full">
+          <div className="flex flex-wrap items-center justify-between w-full gap-6">
             <StartProjectLink tone="light" onClick={() => {
               toggleMenu();
               openProjectPanel();
             }} />
+            <LangSwitch tone="light" />
           </div>
           <div className="font-light">
-            <p className="tracking-wider text-white/50">E-mail</p>
+            <p className="tracking-wider text-white/50">{t.nav.email}</p>
             <a
               href="mailto:tamkeenwebstudio@gmail.com"
               className="text-xl tracking-widest lowercase text-pretty hover:text-white transition-colors duration-300"
@@ -141,7 +144,7 @@ const Navbar = () => {
             </a>
           </div>
           <div className="font-light">
-            <p className="tracking-wider text-white/50">Social Media</p>
+            <p className="tracking-wider text-white/50">{t.nav.social}</p>
             <div className="flex flex-col flex-wrap md:flex-row gap-x-2">
               {socials.map((social, index) => (
                 <a

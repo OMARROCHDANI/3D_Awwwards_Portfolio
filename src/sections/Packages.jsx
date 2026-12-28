@@ -4,13 +4,10 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { openProjectPanel } from "../lib/projectPanel";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
-import { packages } from "../constants";
+import { t } from "../i18n";
 import { SectionCta, WhatsappLink } from "../components/CtaLink";
 
 const Packages = () => {
-  const text = `Clear packages, clear timelines.
-Pick a starting point and we shape
-the rest around your business.`;
   const cardsRef = useRef(null);
 
   useGSAP(() => {
@@ -32,27 +29,27 @@ the rest around your business.`;
   return (
     <section id="packages" className="pb-20 bg-black rounded-4xl">
       <AnimatedHeaderSection
-        subTitle={"Choose your starting point"}
-        title={"Packages"}
-        text={text}
+        subTitle={t.packages.subTitle}
+        title={t.packages.title}
+        text={t.packages.text}
         textColor={"text-white"}
         withScrollTrigger={true}
       />
       <p className="px-10 pb-8 text-sm tracking-[0.2rem] md:tracking-[0.3rem] uppercase text-gold">
-        Launch offer · First 10 clients
+        {t.packages.launch}
       </p>
       <div
         ref={cardsRef}
         className="grid gap-6 px-10 font-light lg:grid-cols-3"
       >
-        {packages.map((pkg, index) => {
+        {t.packages.list.map((pkg, index) => {
           const featured = pkg.featured;
           return (
             <article
               key={pkg.name}
               role="button"
               tabIndex={0}
-              aria-label={`Choose ${pkg.name}`}
+              aria-label={`${t.packages.choose} ${pkg.name}`}
               onClick={() => choose(pkg.project)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -75,7 +72,9 @@ the rest around your business.`;
                   <span>
                     0{index + 1} · {pkg.timeline}
                   </span>
-                  {featured && <span className="text-gold">Most chosen</span>}
+                  {featured && (
+                    <span className="text-gold">{t.packages.mostChosen}</span>
+                  )}
                 </div>
                 <h2 className="text-4xl uppercase lg:text-5xl">{pkg.name}</h2>
                 <p
@@ -104,7 +103,7 @@ the rest around your business.`;
                       featured ? "text-black/60" : "text-white/60"
                     }`}
                   >
-                    Starting from
+                    {t.packages.startingFrom}
                   </p>
                   <p className="mt-2 text-4xl uppercase whitespace-nowrap md:text-5xl">
                     {pkg.price} <span className="text-gold">MAD</span>
@@ -115,7 +114,7 @@ the rest around your business.`;
                     featured ? "border-black" : "border-white"
                   }`}
                 >
-                  Choose
+                  {t.packages.choose}
                   <Icon
                     icon="lucide:arrow-up-right"
                     className="transition-transform duration-300 size-6 group-hover:rotate-45"
@@ -126,13 +125,13 @@ the rest around your business.`;
           );
         })}
       </div>
-      <SectionCta lead="Not sure which one?" tone="light" className="pt-16">
+      <SectionCta lead={t.packages.notSure} tone="light" className="pt-16">
         <WhatsappLink
           tone="light"
           location="packages"
-          message="Hi Tamkeen, which package is right for my business?"
+          message={t.packages.askMessage}
         >
-          Ask us on WhatsApp
+          {t.packages.ask}
         </WhatsappLink>
       </SectionCta>
     </section>
