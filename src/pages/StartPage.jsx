@@ -13,6 +13,9 @@ import Contact from "../sections/Contact";
 
 // The page ads point to (/start): the form is on the first screen,
 // then price, proof, process and answers. No menu, no 3D, so it loads fast.
+// Business types the headline cycles through
+const words = ["restaurant", "shop", "clinic", "business"];
+
 const StartHero = () => {
   const heroRef = useRef(null);
 
@@ -23,6 +26,24 @@ const StartHero = () => {
       duration: 1,
       stagger: 0.12,
       ease: "circ.out",
+    });
+
+    // Rotating word: the current word slides up and out, the next one
+    // slides up into place, on a loop.
+    const els = gsap.utils.toArray(".rotating-word", heroRef.current);
+    gsap.set(els, { yPercent: 110 });
+    gsap.set(els[0], { yPercent: 0 });
+    const loop = gsap.timeline({ repeat: -1, delay: 1.2 });
+    els.forEach((el, i) => {
+      const next = els[(i + 1) % els.length];
+      loop
+        .to(el, { yPercent: -110, duration: 0.7, ease: "power3.inOut" }, "+=1.6")
+        .fromTo(
+          next,
+          { yPercent: 110 },
+          { yPercent: 0, duration: 0.7, ease: "power3.inOut" },
+          "<",
+        );
     });
   }, []);
 
@@ -48,8 +69,24 @@ const StartHero = () => {
           <p className="text-sm font-light tracking-[0.5rem] uppercase start-reveal">
             Web Design Studio · Morocco
           </p>
-          <h1 className="text-4xl sm:text-5xl uppercase leading-[0.95] md:text-7xl lg:text-8xl start-reveal">
-            A professional website for your business
+          <h1
+            aria-label="A website that brings clients to your business"
+            className="text-5xl font-light leading-[1.05] md:text-6xl xl:text-7xl text-balance start-reveal"
+          >
+            <span aria-hidden="true">
+              A website that brings clients to your{" "}
+              {/* all words share one cell, so the width never jumps */}
+              <span className="inline-grid overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em] pr-[0.08em]">
+                {words.map((word) => (
+                  <span
+                    key={word}
+                    className="col-start-1 row-start-1 italic rotating-word"
+                  >
+                    {word}
+                  </span>
+                ))}
+              </span>
+            </span>
           </h1>
           <p className="font-light uppercase value-text-responsive start-reveal">
             From 1,500 MAD · Ready in 7 days
