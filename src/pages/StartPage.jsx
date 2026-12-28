@@ -84,7 +84,7 @@ const StartHero = () => {
         <div className="flex items-center gap-5 md:gap-10">
           <LangSwitch />
           <WhatsappLink strong={false} location="start-top">
-            WhatsApp
+            {t.form.whatsapp}
           </WhatsappLink>
         </div>
       </header>

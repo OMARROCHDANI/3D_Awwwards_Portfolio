@@ -20,6 +20,7 @@ const Hero = () => {
         title={"Tamkeen"}
         text={t.hero.text}
         textColor={"text-black"}
+        isPageTitle
       >
         <div className="flex flex-wrap items-center justify-end mt-8 gap-x-10 gap-y-4">
           <button

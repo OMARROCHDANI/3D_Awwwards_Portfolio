@@ -23,7 +23,7 @@ const LangSwitch = ({ tone = "dark", className = "" }) => {
           onClick={() => switchLang(code)}
           aria-label={names[code]}
           aria-current={code === lang ? "true" : undefined}
-          className={`cursor-pointer transition-colors duration-300 ${
+          className={`cursor-pointer py-2 transition-colors duration-300 ${
             code === lang ? on : off
           }`}
         >

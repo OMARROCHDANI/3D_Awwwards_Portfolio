@@ -112,6 +112,7 @@ const Navbar = () => {
                 <Link
                   className="transition-all duration-300 cursor-pointer hover:text-white"
                   to={`${section}`}
+                  href={`#${section}`}
                   smooth
                   offset={0}
                   duration={2000}
@@ -150,6 +151,8 @@ const Navbar = () => {
                 <a
                   key={index}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm leading-loose tracking-widest uppercase hover:text-white transition-colors duration-300"
                 >
                   {"{ "}
@@ -161,7 +164,10 @@ const Navbar = () => {
           </div>
         </div>
       </nav>
-      <div
+      <button
+        type="button"
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isOpen}
         className="fixed z-50 flex flex-col items-center justify-center gap-1 transition-all duration-300 bg-black rounded-full cursor-pointer w-14 h-14 md:w-20 md:h-20 top-4 right-10"
         onClick={toggleMenu}
         style={
@@ -178,7 +184,7 @@ const Navbar = () => {
           ref={bottomLineRef}
           className="block w-8 h-0.5 bg-white rounded-full origin-center"
         ></span>
-      </div>
+      </button>
     </>
   );
 };
