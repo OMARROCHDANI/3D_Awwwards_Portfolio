@@ -1,5 +1,6 @@
 // Data that is the same in every language. Text lives in src/i18n.
 // Project names are translated in i18n (works.names, by id).
+import { market } from "../market";
 export const projects = [
   {
     id: 1,
@@ -91,7 +92,7 @@ export const socials = [
   { name: "Instagram", href: "https://www.instagram.com/tamkeenagency/" },
   {
     name: "Whatsapp",
-    href: "https://wa.me/212785628859",
+    href: `https://wa.me/${market.whatsapp}`,
   },
   // { name: "LinkedIn", href: "https://www.linkedin.com/in/ali-sanati/" },
   // { name: "GitHub", href: "https://github.com/Ali-Sanati" },
