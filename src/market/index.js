@@ -12,9 +12,9 @@ const markets = {
   },
   qa: {
     code: "qa",
-    // Put the Qatar partner's number here (digits only, with 974) when ready.
-    whatsapp: "212785628859",
-    phone: "+212 7 85 62 88 59",
+    // Qatar partner's number (digits only, with 974)
+    whatsapp: "97466309263",
+    phone: "+974 6630 9263",
     languages: ["ar", "en"],
   },
 };
