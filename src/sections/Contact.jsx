@@ -47,10 +47,10 @@ const Contact = () => {
               <h2>{t.contact.email}</h2>
               <div className="w-full h-px my-2 bg-white/30" />
               <a
-                href="mailto:tamkeenwebstudio@gmail.com"
+                href="mailto:contact@tamkeenstudio.com"
                 className="text-xl tracking-normal lowercase sm:tracking-wider md:text-2xl lg:text-3xl hover:text-white/80 transition-colors duration-200"
               >
-                tamkeenwebstudio@gmail.com
+                contact@tamkeenstudio.com
               </a>
             </div>
             <div className="social-link">
