@@ -7,7 +7,7 @@ export const projects = [
     name: "3D Awwwards Portfolio",
     description:
       "My portfolio website, built with a 3D planet and innovative scroll-triggered animations. It has been recognized with a Mobile Excellence Award on Awwwards for its creative use of WebGL and GSAP scroll animations.",
-    href: "https://tamkeenweb.netlify.app/",
+    href: "https://tamkeenstudio.com/",
     image: "/assets/projects/3d_Awwards.webp",
     bgImage: "/assets/backgrounds/blanket.webp",
     frameworks: [
