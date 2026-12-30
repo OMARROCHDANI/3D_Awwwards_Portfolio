@@ -139,7 +139,7 @@ that works for your business.`,
       },
       {
         title: "Proposal",
-        time: "Within 24h",
+        time: "After the call",
         description:
           "You get a clear proposal with pages, price and timeline. We start after a 50% deposit.",
       },
