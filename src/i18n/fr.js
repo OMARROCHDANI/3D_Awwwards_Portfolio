@@ -46,7 +46,7 @@ rapides, qui aident les entreprises
 Choisissez un point de départ, nous adaptons
 le reste à votre activité.`,
     launch: "Offre de lancement · 10 premiers clients",
-    mostChosen: "Le plus choisi",
+    mostChosen: "Recommandé",
     startingFrom: "À partir de",
     choose: "Choisir",
     notSure: "Vous hésitez ?",
@@ -190,7 +190,7 @@ Insha'Allah`,
         description:
           "Nous ne faisons pas que des sites : nous créons des expériences digitales avec un vrai objectif, guidées par la réflexion plutôt que par les suppositions.",
         items: [
-          { title: "Frontend", description: "(Responsive, pensé mobile)" },
+          { title: "Frontend", description: "(Site responsive)" },
           { title: "Backend", description: "(Formulaires, e-mails et intégrations)" },
           { title: "Performance", description: "(Rapide sur tous les téléphones)" },
         ],

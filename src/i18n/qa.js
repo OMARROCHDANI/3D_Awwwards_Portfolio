@@ -7,7 +7,7 @@ const en = {
   hero: { subTitle: "Web Design Studio · Qatar & Morocco" },
   packages: {
     list: [
-      { price: "1,200" },
+      { price: "1,500" },
       {
         price: "2,900",
         items: [
@@ -26,7 +26,7 @@ const en = {
     list: [
       {
         answer:
-          "Packages start at 1,200 QAR for a landing page, 2,900 QAR for a business website and 6,500 QAR for Premium 3D. After a short call you get a fixed price before we start.",
+          "Packages start at 1,500 QAR for a landing page, 2,900 QAR for a business website and 6,500 QAR for Premium 3D. After a short call you get a fixed price before we start.",
       },
       null,
       {
@@ -51,7 +51,7 @@ const en = {
     docTitle: "Tamkeen | A website designed for your business in Qatar",
     subTitle: "Web Design Studio · Qatar & Morocco",
     words: ["restaurant", "salon", "clinic", "business"],
-    price: "From 1,200 QAR · Ready in 7 days",
+    price: "From 1,500 QAR · Ready in 7 days",
   },
 };
 
@@ -62,7 +62,7 @@ const ar = {
   hero: { subTitle: "استوديو تصميم مواقع · قطر والمغرب" },
   packages: {
     list: [
-      { price: "1,200" },
+      { price: "1,500" },
       {
         price: "2,900",
         items: [
@@ -81,7 +81,7 @@ const ar = {
     list: [
       {
         answer:
-          "1,200 ريال لصفحة الهبوط، و2,900 ريال للموقع التعريفي، و6,500 ريال لباقة بريميوم 3D. وبعد مكالمة قصيرة يصلك سعر نهائي قبل أن نبدأ، بلا مفاجآت.",
+          "1,500 ريال لصفحة الهبوط، و2,900 ريال للموقع التعريفي، و6,500 ريال لباقة بريميوم 3D. وبعد مكالمة قصيرة يصلك سعر نهائي قبل أن نبدأ، بلا مفاجآت.",
       },
       null,
       {
@@ -111,7 +111,7 @@ const ar = {
     docTitle: "تمكين | تصميم مواقع احترافية في قطر",
     subTitle: "استوديو تصميم مواقع · قطر والمغرب",
     words: ["مطعمك", "صالونك", "عيادتك", "شركتك"],
-    price: "ابتداءً من 1,200 ريال · جاهز خلال 7 أيام",
+    price: "ابتداءً من 1,500 ريال · جاهز خلال 7 أيام",
   },
 };
 

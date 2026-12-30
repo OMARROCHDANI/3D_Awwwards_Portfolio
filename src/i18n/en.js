@@ -45,7 +45,7 @@ grow Insha'Allah.`,
 Pick a starting point and we shape
 the rest around your business.`,
     launch: "Launch offer · First 10 clients",
-    mostChosen: "Most chosen",
+    mostChosen: "Recommended",
     startingFrom: "Starting from",
     choose: "Choose",
     notSure: "Not sure which one?",
@@ -191,7 +191,7 @@ Insha'Allah`,
         description:
           "We don’t just build websites, we craft digital experiences with clear purpose, guided by insight and intention rather than assumptions or guesswork.",
         items: [
-          { title: "Frontend", description: "(Responsive, mobile-first build)" },
+          { title: "Frontend", description: "(Responsive build)" },
           { title: "Backend", description: "(Forms, emails and integrations)" },
           { title: "Performance", description: "(Fast loading on every phone)" },
         ],
