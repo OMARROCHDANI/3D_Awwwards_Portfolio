@@ -57,7 +57,7 @@ le reste à votre activité.`,
       {
         name: "Landing Page",
         description:
-          "Une page claire qui transforme les visiteurs de vos pubs ou de Google en appels et messages.",
+          "Une page claire, conçue pour transformer les visiteurs de vos pubs ou de Google en appels et messages.",
         price: "1 500",
         timeline: "5–7 jours",
         project: "Landing page",
@@ -72,7 +72,7 @@ le reste à votre activité.`,
       {
         name: "Site Vitrine",
         description:
-          "Un site complet qui présente votre entreprise avec autorité et vous apporte des clients chaque mois.",
+          "Un site complet qui présente votre entreprise, vos services et comment vous joindre.",
         price: "3 500",
         timeline: "10–14 jours",
         project: "Site vitrine",
@@ -81,7 +81,7 @@ le reste à votre activité.`,
           "Jusqu'à 5 pages",
           "Design sur mesure et animations",
           "2 langues",
-          "SEO Google et fiche Maps",
+          "Création de votre fiche Google (Maps)",
           "Domaine, hébergement et e-mail pro",
           "2 séries de modifications, 30 jours de support",
         ],
@@ -89,7 +89,7 @@ le reste à votre activité.`,
       {
         name: "Premium 3D",
         description:
-          "Une expérience digne des meilleurs prix, avec 3D et animations, qui distingue votre marque de toutes les autres.",
+          "Un site avec 3D et animations avancées, pour les marques qui veulent un style à part.",
         price: "7 900",
         timeline: "3–4 semaines",
         project: "Premium 3D",
@@ -200,7 +200,7 @@ Insha'Allah`,
         description:
           "Rien n'est mis en ligne avant que chaque détail soit soigné, pour un site rapide, fiable et prêt à performer pour de vrais clients.",
         items: [
-          { title: "Optimisation", description: "(SEO et vitesse)" },
+          { title: "Optimisation", description: "(Vitesse et vérifications finales)" },
           { title: "Formation CMS", description: "(Modifier votre contenu)" },
           { title: "Mise en ligne", description: "(Domaine, hébergement, lancement)" },
         ],
@@ -269,11 +269,6 @@ l'après-lancement.`,
         question: "Puis-je modifier mon site après la mise en ligne ?",
         answer:
           "Oui. Les petites modifications sont gratuites pendant votre période de support (30 jours pour le Site Vitrine, 60 jours pour le Premium 3D). Ensuite, nous chiffrons chaque modification.",
-      },
-      {
-        question: "Mon site marchera-t-il sur téléphone ?",
-        answer:
-          "Oui. Chaque site est pensé d'abord pour le mobile et testé sur téléphone, tablette et ordinateur.",
       },
     ],
   },
@@ -352,13 +347,13 @@ Les grands sites non plus.`,
   },
 
   start: {
-    docTitle: "Tamkeen | Un site web qui attire des clients",
+    docTitle: "Tamkeen | Un site web pensé pour votre entreprise",
     subTitle: "Studio de création web · Maroc",
-    headline: "Un site web qui attire des clients vers votre",
+    headline: "Un site web pensé pour votre",
     words: ["restaurant", "boutique", "clinique", "entreprise"],
     fallbackWord: "entreprise",
     price: "Dès 1 500 MAD · Prêt en 7 jours",
-    trust: "Offre de lancement · 10 premiers clients · Réponse en 2 heures",
+    trust: "Offre de lancement · 10 premiers clients",
   },
 };
 
