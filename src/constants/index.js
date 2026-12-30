@@ -19,6 +19,20 @@ export const projects = [
     ],
   },
   {
+    id: 5,
+    name: "The Doha Experience · Luxury Travel Agency",
+    description:
+      "A luxury travel landing page for Doha with a scroll-driven flight animation: the view from the plane window plays frame by frame as you scroll.",
+    href: "https://dohaexperience.netlify.app/",
+    image: "/assets/projects/Doha_experience.webp",
+    bgImage: "/assets/backgrounds/dark-abstract.webp",
+    frameworks: [
+      { id: 1, name: "React" },
+      { id: 2, name: "Canvas" },
+      { id: 3, name: "Lenis" },
+    ],
+  },
+  {
     id: 2,
     name: "Appliance Repair Service Landing Page",
     description:
