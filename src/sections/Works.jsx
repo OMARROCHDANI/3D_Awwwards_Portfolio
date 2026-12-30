@@ -6,6 +6,32 @@ import { t } from "../i18n";
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { styleTest, deviceShots } from "../styleTest";
+
+// /style-test only: the project on a laptop and a phone
+const Devices = ({ id }) => {
+  const s = deviceShots[id];
+  if (!s) return null;
+  return (
+    <div className="st-dev pb-[4%]">
+      <div className={`st-laptop ${s.mob ? "w-[80%]" : "w-[92%] mx-auto"}`}>
+        <div className="scr">
+          <div className="st-vp aspect-[16/10] rounded-[3px]">
+            <img src={s.desk} alt="" />
+          </div>
+        </div>
+        <div className="base" />
+      </div>
+      {s.mob && (
+        <div className="st-phone">
+          <div className="st-vp aspect-[390/844] rounded-[14%/6.6%]">
+            <img src={s.mob} alt="" />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 const Works = () => {
   const overlayRefs = useRef([]);
@@ -152,6 +178,11 @@ const Works = () => {
               ))}
             </div>
             {/* mobile preview image */}
+            {styleTest ? (
+              <div className="px-10 pt-6 md:hidden">
+                <Devices id={project.id} />
+              </div>
+            ) : (
             <div className="relative flex items-center justify-center px-10 md:hidden h-[400px]">
               <img
                 src={project.bgImage}
@@ -164,14 +195,20 @@ const Works = () => {
                 className="absolute bg-center px-14 rounded-xl"
               />
             </div>
+            )}
           </div>
         ))}
         {/* desktop Flaoting preview image */}
         <div
           ref={previewRef}
-          className="fixed -top-2/6 left-0 z-50 overflow-hidden border-8 border-black pointer-events-none w-[960px] md:block hidden opacity-0"
+          className={`fixed -top-2/6 left-0 z-50 pointer-events-none w-[960px] md:block hidden opacity-0 ${
+            styleTest ? "" : "overflow-hidden border-8 border-black"
+          }`}
         >
-          {currentIndex !== null && (
+          {currentIndex !== null && styleTest && (
+            <Devices id={projects[currentIndex].id} />
+          )}
+          {currentIndex !== null && !styleTest && (
             <img
               src={projects[currentIndex].image}
               alt=""
