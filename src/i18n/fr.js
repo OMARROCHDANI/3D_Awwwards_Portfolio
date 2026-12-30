@@ -138,7 +138,7 @@ qui travaille pour votre activité.`,
       },
       {
         title: "Proposition",
-        time: "Sous 24h",
+        time: "Après l'appel",
         description:
           "Vous recevez une proposition claire : pages, prix et délais. Nous commençons après un acompte de 50 %.",
       },
