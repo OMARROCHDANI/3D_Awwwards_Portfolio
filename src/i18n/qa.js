@@ -6,7 +6,21 @@ const en = {
   currency: "QAR",
   hero: { subTitle: "Web Design Studio · Qatar & Morocco" },
   packages: {
-    list: [{ price: "1,200" }, { price: "2,900" }, { price: "6,500" }],
+    list: [
+      { price: "1,200" },
+      {
+        price: "2,900",
+        items: [
+          "Up to 5 pages",
+          "Custom design and motion",
+          "2 languages (Arabic and English)",
+          "Google SEO and Maps listing",
+          "Domain, hosting and pro email",
+          "2 rounds of changes, 30 days support",
+        ],
+      },
+      { price: "6,500" },
+    ],
   },
   faq: {
     list: [
@@ -47,7 +61,21 @@ const ar = {
   whatsappDefault: "السلام عليكم، أبغى موقعاً لمشروعي. ممكن نتكلم؟",
   hero: { subTitle: "استوديو تصميم مواقع · قطر والمغرب" },
   packages: {
-    list: [{ price: "1,200" }, { price: "2,900" }, { price: "6,500" }],
+    list: [
+      { price: "1,200" },
+      {
+        price: "2,900",
+        items: [
+          "إلى 5 صفحات",
+          "تصميم خاص بك وحركات سلسة",
+          "بلغتين (عربي وإنجليزي)",
+          "ظهور أفضل في بحث Google وخرائطه",
+          "الدومين والاستضافة وبريد باسم مشروعك",
+          "مراجعتان للتعديلات ودعم لمدة 30 يوماً",
+        ],
+      },
+      { price: "6,500" },
+    ],
   },
   faq: {
     list: [
