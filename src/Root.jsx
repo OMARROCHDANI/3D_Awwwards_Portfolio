@@ -1,8 +1,8 @@
 import { lazy, Suspense } from "react";
 import { t } from "./i18n";
 import { pagePath } from "./market";
-// /style-test: the same site with the Instagram style on top (see styleTest.js)
-import "./styleTest";
+// The Tamkeen style on top of every page (see theme.js)
+import "./theme";
 
 // Two pages: the main site, and /start (the page ads point to).
 // The Qatar version uses the same pages under /qa (/qa, /qa/start).

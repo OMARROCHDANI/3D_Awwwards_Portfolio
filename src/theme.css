@@ -1,5 +1,5 @@
-/* Instagram style on top of the real site. Only loaded on /style-test,
-   and every rule is scoped to html.st-theme. */
+/* Tamkeen style (Swiss text + gold dot), loaded on every page by theme.js.
+   Rules are scoped to html.st-theme. */
 
 html.st-theme body {
   font-family: "Inter Tight", "IBM Plex Sans Arabic", sans-serif;
