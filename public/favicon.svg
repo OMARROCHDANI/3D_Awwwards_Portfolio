@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="32" fill="#000"/>
-  <ellipse cx="32" cy="32" rx="27" ry="8" fill="none" stroke="#cfa355" stroke-width="3" transform="rotate(-35 32 32)"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#e5e5e0">T</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f3f2ee"/><path fill="#0e0e0e" d="M7 13h34v10.5H29.5V51h-11V23.5H7z"/><circle cx="49.5" cy="44" r="7" fill="#c6a146"/></svg>
