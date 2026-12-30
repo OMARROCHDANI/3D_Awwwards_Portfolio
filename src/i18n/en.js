@@ -45,7 +45,7 @@ grow Insha'Allah.`,
 Pick a starting point and we shape
 the rest around your business.`,
     launch: "Launch offer · First 10 clients",
-    mostChosen: "Most chosen",
+    mostChosen: "Recommended",
     startingFrom: "Starting from",
     choose: "Choose",
     notSure: "Not sure which one?",
@@ -57,7 +57,7 @@ the rest around your business.`,
       {
         name: "Landing Page",
         description:
-          "One focused page that turns visitors from your ads or Google into calls and messages.",
+          "One focused page, designed to turn visitors from your ads or Google into calls and messages.",
         price: "1,500",
         timeline: "5–7 days",
         project: "Landing page",
@@ -72,7 +72,7 @@ the rest around your business.`,
       {
         name: "Business Website",
         description:
-          "A complete website that presents your business with authority and brings clients every month.",
+          "A complete website that presents your business, your services and how to reach you.",
         price: "3,500",
         timeline: "10–14 days",
         project: "Business website",
@@ -81,7 +81,7 @@ the rest around your business.`,
           "Up to 5 pages",
           "Custom design and motion",
           "2 languages",
-          "Google SEO and Maps listing",
+          "Google Business Profile setup (Maps)",
           "Domain, hosting and pro email",
           "2 rounds of changes, 30 days support",
         ],
@@ -89,7 +89,7 @@ the rest around your business.`,
       {
         name: "Premium 3D",
         description:
-          "An award-level experience with 3D and motion that sets your brand apart from everyone else.",
+          "A website with 3D and advanced motion, for brands that want a distinctive look.",
         price: "7,900",
         timeline: "3–4 weeks",
         project: "Premium 3D",
@@ -191,7 +191,7 @@ Insha'Allah`,
         description:
           "We don’t just build websites, we craft digital experiences with clear purpose, guided by insight and intention rather than assumptions or guesswork.",
         items: [
-          { title: "Frontend", description: "(Responsive, mobile-first build)" },
+          { title: "Frontend", description: "(Responsive build)" },
           { title: "Backend", description: "(Forms, emails and integrations)" },
           { title: "Performance", description: "(Fast loading on every phone)" },
         ],
@@ -201,7 +201,7 @@ Insha'Allah`,
         description:
           "Nothing goes live until every detail is refined, ensuring your website is fast, reliable, and fully prepared to perform seamlessly for real users in the real world.",
         items: [
-          { title: "Optimization", description: "(SEO and speed checks)" },
+          { title: "Optimization", description: "(Speed and final checks)" },
           { title: "CMS Training", description: "(How to update your content)" },
           { title: "Launch", description: "(Domain, hosting and go-live)" },
         ],
@@ -270,11 +270,6 @@ what happens after launch.`,
         question: "Can I change things after launch?",
         answer:
           "Yes. Small changes are free during your support period (30 days for Business, 60 days for Premium 3D). After that, we quote each change.",
-      },
-      {
-        question: "Will my website work on phones?",
-        answer:
-          "Yes. Every website is designed mobile-first and tested on phones, tablets and computers.",
       },
     ],
   },
@@ -348,13 +343,13 @@ Neither are great websites.`,
   },
 
   start: {
-    docTitle: "Tamkeen | A website that brings clients to your business",
+    docTitle: "Tamkeen | A website designed for your business",
     subTitle: "Web Design Studio · Morocco",
-    headline: "A website that brings clients to your",
+    headline: "A website designed for your",
     words: ["restaurant", "shop", "clinic", "business"],
     fallbackWord: "business",
     price: "From 1,500 MAD · Ready in 7 days",
-    trust: "Launch offer · First 10 clients · Reply within 2 hours",
+    trust: "Launch offer · First 10 clients",
   },
 };
 
