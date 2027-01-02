@@ -1,5 +1,7 @@
 /start    /index.html   200
 /start/   /index.html   200
+/form     /index.html   200
+/form/    /index.html   200
 /qa       /index.html   200
 /qa/      /index.html   200
 /qa/*     /index.html   200

@@ -355,6 +355,32 @@ Les grands sites non plus.`,
     price: "Dès 1 500 MAD · Prêt en 7 jours",
     trust: "Offre de lancement · 10 premiers clients",
   },
+  // /form : le formulaire simple, sur un seul écran, envoyé sur WhatsApp
+  simple: {
+    docTitle: "Demandez votre site web | Tamkeen",
+    title: "Demandez votre site web",
+    sub: "3 questions. On vous répond sur WhatsApp.",
+    name: "Votre nom",
+    namePlaceholder: "Ex : Karim",
+    phone: "Votre numéro WhatsApp",
+    need: "Vous voulez :",
+    choices: [
+      ["Une page simple", "Landing page"],
+      ["Un site complet", "Site vitrine"],
+      ["Je ne sais pas", "Je ne sais pas encore"],
+    ],
+    from: "Dès",
+    help: "Conseillez-moi",
+    send: "Envoyer",
+    sending: "Envoi...",
+    talk: "Vous préférez parler ?",
+    voice: "Envoyer un vocal sur WhatsApp",
+    voiceHint: "Appuyez, puis parlez-nous de votre projet.",
+    voiceMessage: "Bonjour Tamkeen, je vous envoie un vocal pour mon projet de site web.",
+    free: "Gratuit · Sans engagement",
+    thanks: "Merci",
+    whatsapp: "Écrire sur WhatsApp",
+  },
 };
 
 export default fr;

@@ -351,6 +351,32 @@ Neither are great websites.`,
     price: "From 1,500 MAD · Ready in 7 days",
     trust: "Launch offer · First 10 clients",
   },
+  // /form: the simple one-screen form sent on WhatsApp
+  simple: {
+    docTitle: "Ask for your website | Tamkeen",
+    title: "Ask for your website",
+    sub: "3 quick questions. We reply on WhatsApp.",
+    name: "Your name",
+    namePlaceholder: "e.g. Karim",
+    phone: "Your WhatsApp number",
+    need: "What do you need?",
+    choices: [
+      ["A simple one-page site", "Landing page"],
+      ["A complete website", "Business website"],
+      ["I'm not sure yet", "Not sure yet"],
+    ],
+    from: "From",
+    help: "Help me choose",
+    send: "Send",
+    sending: "Sending...",
+    talk: "Prefer to talk?",
+    voice: "Send a voice note on WhatsApp",
+    voiceHint: "Tap, then tell us about your project.",
+    voiceMessage: "Hello Tamkeen, I'm sending you a voice note about my website project.",
+    free: "Free · No commitment",
+    thanks: "Thank you",
+    whatsapp: "Message us on WhatsApp",
+  },
 };
 
 export default en;

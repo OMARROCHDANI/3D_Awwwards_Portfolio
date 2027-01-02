@@ -73,30 +73,31 @@ const StartHero = () => {
     <section
       ref={heroRef}
       id="start"
-      className="flex flex-col min-h-screen px-10 pt-8 pb-16"
+      className="flex flex-col min-h-screen px-6 pt-6 text-white bg-black sm:px-10 sm:pt-8 lg:pb-16"
     >
       <header className="flex items-center justify-between gap-6 start-reveal">
         <a
           href={homePath}
-          className="text-sm font-light tracking-[0.3rem] sm:tracking-[0.5rem] uppercase"
+          className="text-xl font-bold tracking-[-0.04em]"
+          dir="ltr"
         >
-          Tamkeen
+          Tamkeen<span className="text-gold">.</span>
         </a>
         <div className="flex items-center gap-5 md:gap-10">
-          <LangSwitch />
-          <WhatsappLink strong={false} location="start-top">
+          <LangSwitch tone="light" />
+          <WhatsappLink tone="light" strong={false} location="start-top">
             {t.form.whatsapp}
           </WhatsappLink>
         </div>
       </header>
-      <div className="grid items-center flex-1 gap-12 pt-12 lg:grid-cols-2 lg:gap-20">
-        <div className="flex flex-col min-w-0 gap-8">
-          <p className="text-sm font-light tracking-[0.5rem] uppercase start-reveal">
+      <div className="grid items-center flex-1 gap-8 pt-10 lg:gap-20 lg:pt-12 lg:grid-cols-2">
+        <div className="flex flex-col min-w-0 gap-5 lg:gap-8">
+          <p className="text-sm text-white/60 start-reveal">
             {t.start.subTitle}
           </p>
           <h1
             aria-label={`${t.start.headline} ${lockedWord || t.start.fallbackWord}`}
-            className="text-5xl font-light leading-[1.05] md:text-6xl xl:text-7xl text-balance start-reveal"
+            className="text-[44px] font-bold leading-[0.98] tracking-[-0.045em] rtl:tracking-normal rtl:leading-[1.25] md:text-6xl xl:text-7xl text-balance start-reveal"
           >
             <span aria-hidden="true">
               {t.start.headline}{" "}
@@ -113,16 +114,15 @@ const StartHero = () => {
               </span>
             </span>
           </h1>
-          <p className="font-light uppercase value-text-responsive start-reveal">
+          <p className="text-lg text-white/70 md:text-2xl start-reveal">
             {t.start.price}
           </p>
-          <p className="text-sm tracking-[0.2rem] md:tracking-[0.3rem] uppercase text-gold start-reveal">
-            {t.start.trust}
-          </p>
+          <p className="text-sm text-gold start-reveal">{t.start.trust}</p>
         </div>
+        {/* the form card slides up over the black hero, like an app sheet */}
         <div
           id="start-form"
-          className="min-w-0 p-8 text-white bg-black md:p-10 rounded-3xl start-reveal"
+          className="min-w-0 p-6 -mx-6 sm:-mx-10 sm:p-8 text-black bg-[#f3f2ee] rounded-t-[28px] lg:mx-0 lg:p-10 lg:rounded-3xl start-reveal"
         >
           <StepForm location="start" />
         </div>

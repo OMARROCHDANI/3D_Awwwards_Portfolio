@@ -8,6 +8,9 @@ const markets = {
     code: "ma",
     whatsapp: "212785628859",
     phone: "+212 7 85 62 88 59",
+    // for the phone field: country code shown before the number
+    dial: "+212",
+    phoneExample: "6 12 34 56 78",
     languages: ["fr", "en", "ar"],
   },
   qa: {
@@ -15,6 +18,8 @@ const markets = {
     // Qatar partner's number (digits only, with 974)
     whatsapp: "97466309263",
     phone: "+974 6630 9263",
+    dial: "+974",
+    phoneExample: "3312 3456",
     languages: ["ar", "en"],
   },
 };
