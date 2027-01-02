@@ -113,7 +113,7 @@ real impact.`,
     lead: "Want a website like these?",
     // project names by id (see constants/index.js)
     names: {
-      1: "3D Awwwards Portfolio",
+      1: "Tamkeen Studio",
       2: "Appliance Repair Service Landing Page",
       3: "Luxury Watch Landing Page (Concept)",
       4: "Aston Martin Vantage UI concept.",

@@ -112,7 +112,7 @@ animation et 3D pour créer
 un vrai impact.`,
     lead: "Un site comme ceux-ci ?",
     names: {
-      1: "Portfolio 3D Awwwards",
+      1: "Tamkeen Studio",
       2: "Landing page · Réparation d'électroménager",
       3: "Landing page · Montres de luxe (Concept)",
       4: "Aston Martin Vantage · Concept UI",

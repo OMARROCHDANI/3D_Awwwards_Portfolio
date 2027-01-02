@@ -4,7 +4,7 @@ import { market } from "../market";
 export const projects = [
   {
     id: 1,
-    name: "3D Awwwards Portfolio",
+    name: "Tamkeen Studio",
     description:
       "My portfolio website, built with a 3D planet and innovative scroll-triggered animations. It has been recognized with a Mobile Excellence Award on Awwwards for its creative use of WebGL and GSAP scroll animations.",
     href: "https://tamkeenstudio.com/",
