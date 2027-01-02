@@ -73,7 +73,7 @@ const StartHero = () => {
     <section
       ref={heroRef}
       id="start"
-      className="flex flex-col min-h-screen px-6 pt-6 text-white bg-black sm:px-10 sm:pt-8 lg:pb-16"
+      className="flex flex-col px-5 pt-5 text-white bg-black sm:px-10 sm:pt-8 lg:min-h-screen lg:pb-16"
     >
       <header className="flex items-center justify-between gap-6 start-reveal">
         <a
@@ -90,14 +90,14 @@ const StartHero = () => {
           </WhatsappLink>
         </div>
       </header>
-      <div className="grid items-center flex-1 gap-8 pt-10 lg:gap-20 lg:pt-12 lg:grid-cols-2">
-        <div className="flex flex-col min-w-0 gap-5 lg:gap-8">
-          <p className="text-sm text-white/60 start-reveal">
+      <div className="grid items-center flex-1 gap-6 pt-6 lg:gap-20 lg:pt-12 lg:grid-cols-2">
+        <div className="flex flex-col min-w-0 gap-2.5 lg:gap-8">
+          <p className="text-xs text-white/60 sm:text-sm start-reveal">
             {t.start.subTitle}
           </p>
           <h1
             aria-label={`${t.start.headline} ${lockedWord || t.start.fallbackWord}`}
-            className="text-[44px] font-bold leading-[0.98] tracking-[-0.045em] rtl:tracking-normal rtl:leading-[1.25] md:text-6xl xl:text-7xl text-balance start-reveal"
+            className="text-[32px] font-bold leading-[1] tracking-[-0.045em] rtl:tracking-normal rtl:leading-[1.3] sm:text-5xl md:text-6xl xl:text-7xl text-balance start-reveal"
           >
             <span aria-hidden="true">
               {t.start.headline}{" "}
@@ -114,15 +114,15 @@ const StartHero = () => {
               </span>
             </span>
           </h1>
-          <p className="text-lg text-white/70 md:text-2xl start-reveal">
+          <p className="text-base text-white/70 sm:text-lg md:text-2xl start-reveal">
             {t.start.price}
           </p>
-          <p className="text-sm text-gold start-reveal">{t.start.trust}</p>
+          <p className="text-xs text-gold sm:text-sm start-reveal">{t.start.trust}</p>
         </div>
         {/* the form card slides up over the black hero, like an app sheet */}
         <div
           id="start-form"
-          className="min-w-0 p-6 -mx-6 sm:-mx-10 sm:p-8 text-black bg-[#f3f2ee] rounded-t-[28px] lg:mx-0 lg:p-10 lg:rounded-3xl start-reveal"
+          className="min-w-0 px-5 pt-5 pb-8 -mx-5 sm:-mx-10 sm:p-8 text-black bg-[#f3f2ee] rounded-t-[24px] lg:mx-0 lg:p-10 lg:rounded-3xl start-reveal"
         >
           <StepForm location="start" />
         </div>

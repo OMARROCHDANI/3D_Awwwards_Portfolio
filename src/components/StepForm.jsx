@@ -20,7 +20,7 @@ const priceOf = (option) => {
 
 // One big white card per choice, with the price and an arrow
 const OptionTiles = ({ options, value, onPick, hint = () => "" }) => (
-  <div className="flex flex-col gap-2.5">
+  <div className="flex flex-col gap-2">
     {options.map((option) => {
       const selected = value === option;
       return (
@@ -29,11 +29,11 @@ const OptionTiles = ({ options, value, onPick, hint = () => "" }) => (
           type="button"
           aria-pressed={selected}
           onClick={() => onPick(option)}
-          className={`group flex items-center justify-between gap-4 px-5 py-4 text-start bg-white border-2 rounded-2xl cursor-pointer transition-colors duration-300 hover:border-black ${
+          className={`group flex items-center justify-between gap-4 px-4 py-3 sm:px-5 sm:py-4 text-start bg-white border-2 rounded-2xl cursor-pointer transition-colors duration-300 hover:border-black ${
             selected ? "border-black" : "border-black/10"
           }`}
         >
-          <span className="text-lg font-bold leading-tight md:text-xl">
+          <span className="text-base font-bold leading-tight sm:text-lg md:text-xl">
             {option}
           </span>
           <span className="flex items-center gap-2 font-bold shrink-0">
@@ -187,7 +187,7 @@ const StepForm = ({ location = "start" }) => {
           </button>
         )}
       </div>
-      <div className="grid grid-cols-3 gap-1.5 mt-3 mb-7">
+      <div className="grid grid-cols-3 gap-1.5 mt-2.5 mb-5 sm:mb-7">
         {Array.from({ length: STEPS }).map((_, i) => (
           <div
             key={i}
@@ -198,8 +198,8 @@ const StepForm = ({ location = "start" }) => {
         ))}
       </div>
 
-      <div ref={stepRef} key={step} className="flex flex-col gap-5">
-        <h2 className="text-3xl font-bold leading-tight tracking-[-0.04em] rtl:tracking-normal md:text-4xl">
+      <div ref={stepRef} key={step} className="flex flex-col gap-4 sm:gap-5">
+        <h2 className="text-2xl font-bold leading-tight tracking-[-0.04em] rtl:tracking-normal sm:text-3xl md:text-4xl">
           {/* keep French "?" and ":" on the same line as the last word */}
           {t.form.questions[step].replace(/ ([?!:;])/g, "\u00a0$1")}
         </h2>
