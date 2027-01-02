@@ -90,7 +90,7 @@ const StartHero = () => {
           </WhatsappLink>
         </div>
       </header>
-      <div className="grid items-center flex-1 gap-6 pt-6 lg:gap-20 lg:pt-12 lg:grid-cols-2">
+      <div className="grid items-center flex-1 gap-6 pt-6 lg:gap-14 xl:gap-20 lg:pt-12 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="flex flex-col min-w-0 gap-2.5 lg:gap-8">
           <p className="text-xs text-white/60 sm:text-sm start-reveal">
             {t.start.subTitle}
@@ -122,7 +122,7 @@ const StartHero = () => {
         {/* the form card slides up over the black hero, like an app sheet */}
         <div
           id="start-form"
-          className="min-w-0 px-5 pt-5 pb-8 -mx-5 sm:-mx-10 sm:p-8 text-black bg-[#f3f2ee] rounded-t-[24px] lg:mx-0 lg:p-10 lg:rounded-3xl start-reveal"
+          className="min-w-0 px-5 pt-5 pb-8 -mx-5 sm:-mx-10 sm:p-8 text-black bg-[#f3f2ee] rounded-t-[24px] lg:mx-0 lg:p-10 xl:p-12 lg:rounded-[32px] lg:shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] start-reveal"
         >
           <StepForm location="start" />
         </div>
@@ -150,7 +150,11 @@ const StartContent = () => {
   return (
     <>
       <StartHero />
-      <Packages />
+      {/* on computers the black hero runs into the black Packages block:
+          fill its rounded top corners with black so no light corners show */}
+      <div className="lg:bg-[linear-gradient(to_bottom,#000_0,#000_80px,transparent_80px)]">
+        <Packages />
+      </div>
       <Works />
       <Process />
       <Faq />
